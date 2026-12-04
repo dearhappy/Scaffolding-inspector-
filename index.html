@@ -41,11 +41,11 @@
       padding-bottom: 92px;
     }
 
-    /* Sticky Topbar */
+    /* Sticky Topbar with Logo Slot */
     .topbar {
       background: #ffffff;
       border-bottom: 2px solid var(--primary);
-      padding: 12px 16px;
+      padding: 10px 16px;
       position: sticky;
       top: 0;
       z-index: 50;
@@ -58,19 +58,71 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .logo-slot {
+      width: 82px;
+      height: 44px;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 7px;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      cursor: pointer;
+      position: relative;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .logo-slot:hover {
+      border-color: var(--primary);
+      background: #f0f7ff;
+    }
+    .logo-slot.has-logo {
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      padding: 3px;
+    }
+    .logo-slot.locked {
+      cursor: default;
+    }
+    .logo-slot img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .logo-placeholder {
+      font-size: 0.62rem;
+      font-weight: 800;
+      color: #94a3b8;
+      text-align: center;
+      line-height: 1.15;
+      letter-spacing: 0.3px;
+      padding: 2px;
+    }
+
     .brand h1 {
-      font-size: 1.12rem;
+      font-size: 1.08rem;
       color: var(--primary);
       font-weight: 800;
       letter-spacing: -0.2px;
+      line-height: 1.2;
     }
 
     .brand p {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: var(--muted);
     }
 
@@ -80,9 +132,10 @@
       gap: 6px;
       padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
       border: 1px solid transparent;
+      white-space: nowrap;
     }
     .live-pill.green { background: var(--green-bg); color: var(--green-text); border-color: #86efac; }
     .live-pill.yellow { background: var(--yellow-bg); color: var(--yellow-text); border-color: #fcd34d; }
@@ -122,6 +175,56 @@
       display: flex;
       align-items: center;
       gap: 8px;
+    }
+
+    /* Logo Manager Bar inside Section 1 */
+    .logo-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .logo-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-preview-thumb {
+      width: 68px;
+      height: 38px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 6px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 2px;
+    }
+    .logo-preview-thumb img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .logo-bar-info strong {
+      display: block;
+      font-size: 0.8rem;
+      color: #1e293b;
+    }
+    .logo-bar-info span {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .logo-bar-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
     }
 
     /* Grids */
@@ -342,12 +445,13 @@
       color: var(--primary);
       font-size: 0.71rem;
       font-weight: 700;
-      padding: 4px 8px;
+      padding: 5px 9px;
       border-radius: 6px;
       cursor: pointer;
     }
     .btn-mini:hover { background: #e2e8f0; }
     .btn-mini.na-mini { color: var(--slate); }
+    .btn-mini.danger-mini { color: var(--red-text); border-color: #fca5a5; background: #fff5f5; }
 
     .chk-body.collapsed { display: none; }
 
@@ -479,7 +583,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     @media (max-width: 480px) {
       .photo-actions { grid-template-columns: 1fr; }
@@ -505,6 +609,24 @@
       border-color: #64748b;
       background: #f8fafc;
       color: #334155;
+    }
+
+    .photo-status {
+      display: none;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+    }
+    .photo-status.show { display: block; }
+    .photo-status.error {
+      background: var(--red-bg);
+      color: var(--red-text);
+      border-color: #fca5a5;
     }
 
     .photo-grid {
@@ -569,7 +691,7 @@
       pointer-events: none;
     }
 
-    /* Compact Discreet Custom-App Promo Footer (Zero clutter) */
+    /* Compact Discreet Custom-App Promo Footer */
     .promo-strip {
       display: flex;
       justify-content: space-between;
@@ -584,9 +706,7 @@
       font-size: 0.76rem;
       color: #334155;
     }
-    .promo-strip strong {
-      color: var(--primary);
-    }
+    .promo-strip strong { color: var(--primary); }
     .promo-actions {
       display: inline-flex;
       align-items: center;
@@ -658,6 +778,7 @@
       gap: 8px;
     }
     .btn-submit:hover { background: var(--primary-hover); }
+    .btn-submit:disabled { opacity: 0.6; cursor: wait; }
     .btn-reset {
       background: #f1f5f9;
       color: #334155;
@@ -745,12 +866,20 @@
 </head>
 <body>
 
+  <!-- Hidden Logo File Picker -->
+  <input type="file" id="logoFileInput" accept="image/*" style="display:none;" onchange="handleLogoFile(this.files)" />
+
   <!-- Sticky Topbar -->
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">
-        <h1>SCAFFOLDING INSPECTION CHECKLIST</h1>
-        <p>12-Category Field Inspection &amp; 2-Page A4 Landscape PDF Report</p>
+      <div class="brand-left">
+        <div id="headerLogoSlot" class="logo-slot" title="Click to upload Company Logo" onclick="triggerLogoPicker()">
+          <span class="logo-placeholder">COMPANY<br/>LOGO</span>
+        </div>
+        <div class="brand">
+          <h1>SCAFFOLDING INSPECTION CHECKLIST</h1>
+          <p>12-Category Field Inspection &amp; 2-Page A4 Landscape PDF Report</p>
+        </div>
       </div>
       <div id="liveTagPill" class="live-pill green">GREEN TAG — SAFE FOR USE</div>
     </div>
@@ -763,6 +892,23 @@
       <div class="card-header">
         <div class="card-title">1. Project &amp; Scaffold Identification Details</div>
         <span style="font-size:0.74rem;color:var(--muted);">All fields optional — fill what applies</span>
+      </div>
+
+      <!-- Company Logo Upload / Status Bar (auto-hidden if CLIENT_CONFIG.lockLogo is true) -->
+      <div id="logoManagerBar" class="logo-bar">
+        <div class="logo-bar-left">
+          <div id="logoThumbBox" class="logo-preview-thumb">
+            <span class="logo-placeholder">LOGO</span>
+          </div>
+          <div class="logo-bar-info">
+            <strong>Company Logo (Appears on App &amp; PDF Header)</strong>
+            <span id="logoStatusText">No logo set — click Upload Logo or place logo.png in repo</span>
+          </div>
+        </div>
+        <div class="logo-bar-actions">
+          <button type="button" class="btn-mini" onclick="triggerLogoPicker()">Upload Logo</button>
+          <button type="button" class="btn-mini danger-mini" id="btnRemoveLogo" style="display:none;" onclick="removeCustomLogo()">Remove</button>
+        </div>
       </div>
 
       <div class="grid">
@@ -977,7 +1123,7 @@
     <!-- 4. Scaffold Photo Capture / Upload -->
     <section class="card">
       <div class="card-header">
-        <div class="card-title">4. Scaffold Site Photograph (Camera or Upload)</div>
+        <div class="card-title">4. Scaffold Site Photograph (Camera or Gallery — All Photo Sizes)</div>
         <span id="photoCounter" style="font-size:0.78rem; font-weight:700; color:var(--primary);">0 / 2 Attached</span>
       </div>
 
@@ -990,11 +1136,13 @@
         </label>
       </div>
 
-      <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none;" onchange="handlePhotoFiles(this.files)" />
-      <input type="file" id="galleryInput" accept="image/*" multiple style="display:none;" onchange="handlePhotoFiles(this.files)" />
+      <div id="photoStatusBox" class="photo-status"></div>
+
+      <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none;" onchange="handlePhotoFiles(this)" />
+      <input type="file" id="galleryInput" accept="image/*" multiple style="display:none;" onchange="handlePhotoFiles(this)" />
 
       <div id="photoPreviewGrid" class="photo-grid"></div>
-      <p class="helper-note">Attach up to 2 site photos (e.g., Full Scaffold View &amp; Access/Tag Close-up). Photos are automatically compressed and embedded on Page 2 of the Landscape PDF.</p>
+      <p class="helper-note">Supports all high-resolution phone &amp; DSLR photos (auto-optimized safely for fast PDF generation). Attach up to 2 photos.</p>
     </section>
 
     <!-- 5. Inspector Digital Signature -->
@@ -1009,12 +1157,12 @@
       </div>
     </section>
 
-    <!-- Subtle, Compact Custom-App Inquiry Footer -->
-    <div class="promo-strip">
+    <!-- Subtle, Compact Custom-App Inquiry Footer (controlled by CLIENT_CONFIG.showPromoFooter) -->
+    <div id="promoStrip" class="promo-strip">
       <span><strong>Want this app customized for your company?</strong> Logo, policy checklist &amp; sheet sync available.</span>
       <div class="promo-actions">
-        <a class="promo-link" href="https://wa.me/918007389008?text=Hi%2C%20I%20used%20the%20Scaffolding%20Inspection%20Checklist%20App%20and%20want%20a%20customized%20version%20for%20our%20company." target="_blank" rel="noopener">💬 +91 80073 89008</a>
-        <a class="promo-call" href="tel:+918007389008">📞 Call</a>
+        <a id="promoWaLink" class="promo-link" href="#" target="_blank" rel="noopener">💬 +91 80073 89008</a>
+        <a id="promoCallLink" class="promo-call" href="tel:+918007389008">📞 Call</a>
       </div>
     </div>
 
@@ -1040,14 +1188,33 @@
         <button type="button" class="btn-wa" onclick="shareWhatsApp()">💬 Share Summary on WhatsApp</button>
         <button type="button" class="btn-gray" onclick="closeModal()">Close / Keep Editing</button>
       </div>
-      <div class="modal-promo">
+      <div id="modalPromoBox" class="modal-promo">
         Need this app with your company logo &amp; policy?
-        <a href="https://wa.me/918007389008?text=Hi%2C%20I%20want%20to%20customize%20the%20Scaffolding%20Inspection%20Checklist%20App%20for%20my%20company." target="_blank" rel="noopener">Contact +91 80073 89008</a>
+        <a id="modalPromoLink" href="#" target="_blank" rel="noopener">Contact +91 80073 89008</a>
       </div>
     </div>
   </div>
 
   <script>
+    // =========================================================================
+    // CLIENT BRANDING CONFIG — EDIT ONLY THESE LINES WHEN SELLING TO A CUSTOMER
+    // =========================================================================
+    // HOW TO BRAND FOR A PAID CUSTOMER (2 MINUTES):
+    // 1. Upload the customer's logo file named "logo.png" into the same GitHub folder as index.html.
+    // 2. Set defaultCompanyName to their company name.
+    // 3. Set lockLogo: true, lockCompanyName: true, showPromoFooter: false.
+    // =========================================================================
+    const CLIENT_CONFIG = {
+      logoFile: 'logo.png',           // Auto-loads ./logo.png if present in the GitHub repo (also tries logo.jpg)
+      defaultCompanyName: '',         // e.g. 'Apex Industrial Services Pvt Ltd' (leave '' for demo version)
+      defaultProjectName: '',         // Optional default project name
+      lockLogo: false,                // Set true for paid customer so inspectors cannot change/remove the logo
+      lockCompanyName: false,         // Set true for paid customer to lock the Company Name field
+      showPromoFooter: true,          // Set false for paid customer to hide "+91 80073 89008" sales footer
+      contactPhoneDisplay: '+91 80073 89008',
+      contactPhoneRaw: '918007389008'
+    };
+
     // =========================================================================
     // COMPLETE 12-CATEGORY, 81-POINT SCAFFOLDING INSPECTION CHECKLIST
     // =========================================================================
@@ -1219,7 +1386,6 @@
       }
     ];
 
-    // Assign globally unique IDs
     let globalCounter = 0;
     CHECKLIST_SECTIONS.forEach(sec => {
       sec.items.forEach(item => {
@@ -1237,18 +1403,22 @@
       description: new Set(['Independent'])
     };
     let attachedPhotos = [];
+    let currentLogo = null; // { dataUrl, width, height, format: 'PNG'|'JPEG', source: 'repo'|'upload' }
     let currentTag = 'GREEN';
     let manualTagOverride = false;
     let hasSigned = false;
+    let isProcessingPhotos = false;
 
-    const CUSTOM_APP_WA_URL = 'https://wa.me/918007389008?text=Hi%2C%20I%20saw%20the%20Scaffolding%20Inspection%20Checklist%20report%20and%20want%20this%20app%20customized%20for%20my%20company.';
+    const CUSTOM_APP_WA_URL = `https://wa.me/${CLIENT_CONFIG.contactPhoneRaw}?text=${encodeURIComponent('Hi, I saw the Scaffolding Inspection Checklist report and want this app customized for my company.')}`;
 
     // =========================================================================
     // INITIALIZATION
     // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
+      applyClientBrandingConfig();
       initDates();
       loadSavedProfile();
+      initCompanyLogo();
       renderChecklist();
       initSignaturePad();
       updateKPIs();
@@ -1259,6 +1429,40 @@
         document.getElementById(id).addEventListener('change', saveProfile);
       });
     });
+
+    function applyClientBrandingConfig() {
+      // Configure promo links or hide completely for paid customer deployments
+      const promoStrip = document.getElementById('promoStrip');
+      const modalPromo = document.getElementById('modalPromoBox');
+      if (!CLIENT_CONFIG.showPromoFooter) {
+        promoStrip.style.display = 'none';
+        modalPromo.style.display = 'none';
+      } else {
+        document.getElementById('promoWaLink').href = CUSTOM_APP_WA_URL;
+        document.getElementById('promoWaLink').textContent = `💬 ${CLIENT_CONFIG.contactPhoneDisplay}`;
+        document.getElementById('promoCallLink').href = `tel:+${CLIENT_CONFIG.contactPhoneRaw}`;
+        document.getElementById('modalPromoLink').href = CUSTOM_APP_WA_URL;
+        document.getElementById('modalPromoLink').textContent = `Contact ${CLIENT_CONFIG.contactPhoneDisplay}`;
+      }
+
+      // Lock company name if configured for a paid customer
+      if (CLIENT_CONFIG.defaultCompanyName) {
+        const compEl = document.getElementById('companyName');
+        compEl.value = CLIENT_CONFIG.defaultCompanyName;
+        if (CLIENT_CONFIG.lockCompanyName) compEl.readOnly = true;
+      }
+      if (CLIENT_CONFIG.defaultProjectName) {
+        document.getElementById('projectName').value = CLIENT_CONFIG.defaultProjectName;
+      }
+
+      // Lock logo controls if configured for a paid customer
+      if (CLIENT_CONFIG.lockLogo) {
+        document.getElementById('logoManagerBar').style.display = 'none';
+        const slot = document.getElementById('headerLogoSlot');
+        slot.classList.add('locked');
+        slot.removeAttribute('title');
+      }
+    }
 
     function initDates() {
       const now = new Date();
@@ -1287,8 +1491,12 @@
     function loadSavedProfile() {
       try {
         const saved = JSON.parse(localStorage.getItem('scaff_insp_profile_v2') || '{}');
-        if (saved.companyName) document.getElementById('companyName').value = saved.companyName;
-        if (saved.projectName) document.getElementById('projectName').value = saved.projectName;
+        if (saved.companyName && !CLIENT_CONFIG.lockCompanyName && !CLIENT_CONFIG.defaultCompanyName) {
+          document.getElementById('companyName').value = saved.companyName;
+        }
+        if (saved.projectName && !CLIENT_CONFIG.defaultProjectName) {
+          document.getElementById('projectName').value = saved.projectName;
+        }
         if (saved.projectLocation) document.getElementById('projectLocation').value = saved.projectLocation;
         if (saved.inspectorName) document.getElementById('inspectorName').value = saved.inspectorName;
         if (saved.inspectorCert) document.getElementById('inspectorCert').value = saved.inspectorCert;
@@ -1308,6 +1516,131 @@
         };
         localStorage.setItem('scaff_insp_profile_v2', JSON.stringify(data));
       } catch (e) {}
+    }
+
+    // =========================================================================
+    // COMPANY LOGO SYSTEM (AUTO-LOAD REPO logo.png + OPTIONAL IN-APP UPLOAD)
+    // =========================================================================
+    async function initCompanyLogo() {
+      // 1. If not locked, check if user previously uploaded a logo in this browser
+      if (!CLIENT_CONFIG.lockLogo) {
+        try {
+          const savedLogo = JSON.parse(localStorage.getItem('scaff_insp_logo_v1') || 'null');
+          if (savedLogo && savedLogo.dataUrl) {
+            currentLogo = savedLogo;
+            renderLogoUI();
+            return;
+          }
+        } catch (e) {}
+      }
+
+      // 2. Auto-detect logo.png (or logo.jpg) sitting next to index.html in GitHub repo
+      const candidates = [CLIENT_CONFIG.logoFile, 'logo.png', 'logo.jpg', 'logo.jpeg', 'logo.webp']
+        .filter((v, i, arr) => v && arr.indexOf(v) === i);
+
+      for (const path of candidates) {
+        const loaded = await tryLoadImageUrlAsDataUrl(path, 500, 'image/png', 0.92);
+        if (loaded) {
+          currentLogo = { ...loaded, format: 'PNG', source: 'repo' };
+          renderLogoUI();
+          return;
+        }
+      }
+      renderLogoUI();
+    }
+
+    function tryLoadImageUrlAsDataUrl(url, maxDim, mimeType, quality) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          try {
+            let w = img.naturalWidth || img.width;
+            let h = img.naturalHeight || img.height;
+            if (!w || !h) return resolve(null);
+            if (w > maxDim || h > maxDim) {
+              const r = Math.min(maxDim / w, maxDim / h);
+              w = Math.max(1, Math.round(w * r));
+              h = Math.max(1, Math.round(h * r));
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            ctx.drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL(mimeType, quality);
+            canvas.width = 0;
+            canvas.height = 0;
+            resolve({ dataUrl, width: w, height: h });
+          } catch (e) {
+            resolve(null);
+          }
+        };
+        img.onerror = () => resolve(null);
+        img.src = url + (url.includes('?') ? '&' : '?') + 'v=' + Date.now();
+      });
+    }
+
+    function triggerLogoPicker() {
+      if (CLIENT_CONFIG.lockLogo) return;
+      document.getElementById('logoFileInput').click();
+    }
+
+    async function handleLogoFile(fileList) {
+      const input = document.getElementById('logoFileInput');
+      try {
+        if (!fileList || !fileList.length) return;
+        const file = fileList[0];
+        const processed = await decodeAndResizeImageFile(file, 500, 'image/png', 0.92);
+        currentLogo = { ...processed, format: 'PNG', source: 'upload' };
+        try {
+          localStorage.setItem('scaff_insp_logo_v1', JSON.stringify(currentLogo));
+        } catch (e) {
+          // If PNG was large, store as compact JPEG fallback
+          const compact = await decodeAndResizeImageFile(file, 400, 'image/jpeg', 0.85);
+          currentLogo = { ...compact, format: 'JPEG', source: 'upload' };
+          try { localStorage.setItem('scaff_insp_logo_v1', JSON.stringify(currentLogo)); } catch (e2) {}
+        }
+        renderLogoUI();
+      } catch (err) {
+        alert('Could not load this logo image. Please try a PNG or JPG image.');
+      } finally {
+        input.value = '';
+      }
+    }
+
+    function removeCustomLogo() {
+      if (CLIENT_CONFIG.lockLogo) return;
+      currentLogo = null;
+      try { localStorage.removeItem('scaff_insp_logo_v1'); } catch (e) {}
+      renderLogoUI();
+    }
+
+    function renderLogoUI() {
+      const headerSlot = document.getElementById('headerLogoSlot');
+      const thumbBox = document.getElementById('logoThumbBox');
+      const statusText = document.getElementById('logoStatusText');
+      const removeBtn = document.getElementById('btnRemoveLogo');
+
+      if (currentLogo && currentLogo.dataUrl) {
+        headerSlot.classList.add('has-logo');
+        headerSlot.innerHTML = `<img src="${currentLogo.dataUrl}" alt="Company Logo" />`;
+        if (thumbBox) thumbBox.innerHTML = `<img src="${currentLogo.dataUrl}" alt="Logo Preview" />`;
+        if (statusText) {
+          statusText.textContent = currentLogo.source === 'repo'
+            ? 'Auto-loaded from repo (logo.png) — active on App & PDF'
+            : 'Custom logo active — saved on this device & printed on PDF';
+        }
+        if (removeBtn) removeBtn.style.display = 'inline-block';
+      } else {
+        headerSlot.classList.remove('has-logo');
+        headerSlot.innerHTML = `<span class="logo-placeholder">COMPANY<br/>LOGO</span>`;
+        if (thumbBox) thumbBox.innerHTML = `<span class="logo-placeholder">LOGO</span>`;
+        if (statusText) statusText.textContent = 'No logo set — click Upload Logo or place logo.png in repo';
+        if (removeBtn) removeBtn.style.display = 'none';
+      }
     }
 
     function toggleChip(group, label, btnEl) {
@@ -1514,69 +1847,200 @@
     }
 
     // =========================================================================
-    // PHOTO CAMERA / UPLOAD + CLIENT-SIDE COMPRESSION
+    // HIGH-RESOLUTION SAFE PHOTO ENGINE (ALL SIZES — 1MB TO 50MB+ / 108MP)
+    // Uses sequential decoding + createImageBitmap + Blob ObjectURL fallback
+    // so mobile browsers never run out of RAM or abort gallery uploads.
     // =========================================================================
-    function handlePhotoFiles(fileList) {
-      if (!fileList || fileList.length === 0) return;
+    function showPhotoStatus(msg, isError = false) {
+      const box = document.getElementById('photoStatusBox');
+      if (!msg) {
+        box.className = 'photo-status';
+        box.textContent = '';
+        return;
+      }
+      box.className = 'photo-status show' + (isError ? ' error' : '');
+      box.textContent = msg;
+    }
+
+    async function handlePhotoFiles(inputEl) {
+      const fileList = inputEl && inputEl.files ? Array.from(inputEl.files) : [];
+      if (!fileList.length) return;
 
       const remainingSlots = 2 - attachedPhotos.length;
       if (remainingSlots <= 0) {
         alert('Maximum 2 photos allowed. Remove an existing photo first to attach a new one.');
-        resetFileInputs();
+        inputEl.value = '';
         return;
       }
 
-      const filesToProcess = Array.from(fileList).slice(0, remainingSlots);
-      filesToProcess.forEach(file => {
-        if (!file.type.startsWith('image/')) return;
-        compressImageFile(file, 1200, 0.82, (result) => {
-          attachedPhotos.push({
-            dataUrl: result.dataUrl,
-            width: result.width,
-            height: result.height,
-            timestamp: new Date().toLocaleString('en-GB', { hour12: false }),
-            name: file.name || 'Scaffold Photo'
-          });
-          renderPhotoPreviews();
-        });
-      });
-      resetFileInputs();
+      const filesToProcess = fileList.slice(0, remainingSlots);
+      isProcessingPhotos = true;
+      document.getElementById('submitBtn').disabled = true;
+
+      let failedCount = 0;
+
+      try {
+        for (let i = 0; i < filesToProcess.length; i++) {
+          const file = filesToProcess[i];
+          // Allow empty file.type (common on Android gallery content URIs)
+          if (file.type && !file.type.startsWith('image/') && file.type !== 'application/octet-stream') {
+            failedCount++;
+            continue;
+          }
+
+          const sizeMB = file.size ? ` (${(file.size / (1024 * 1024)).toFixed(1)} MB)` : '';
+          showPhotoStatus(`Optimizing high-resolution photo ${i + 1} of ${filesToProcess.length}${sizeMB}...`);
+
+          // Yield a frame so status UI renders smoothly on mobile
+          await new Promise(r => setTimeout(r, 40));
+
+          try {
+            const result = await decodeAndResizeImageFile(file, 1280, 'image/jpeg', 0.80);
+            attachedPhotos.push({
+              dataUrl: result.dataUrl,
+              width: result.width,
+              height: result.height,
+              timestamp: new Date().toLocaleString('en-GB', { hour12: false }),
+              name: file.name || 'Scaffold Photo'
+            });
+            renderPhotoPreviews();
+          } catch (err) {
+            console.error('Photo decode error:', err);
+            failedCount++;
+          }
+        }
+
+        if (failedCount > 0) {
+          showPhotoStatus('One or more photos could not be decoded (unsupported format like RAW/HEIC). Please pick a JPG/PNG photo or use Take Photo.', true);
+        } else {
+          showPhotoStatus('');
+        }
+      } finally {
+        isProcessingPhotos = false;
+        document.getElementById('submitBtn').disabled = false;
+        // Clear input ONLY AFTER async decoding completes
+        inputEl.value = '';
+      }
     }
 
-    function resetFileInputs() {
-      document.getElementById('cameraInput').value = '';
-      document.getElementById('galleryInput').value = '';
+    async function decodeAndResizeImageFile(file, maxDim, mimeType, quality) {
+      // ENGINE 1: Native createImageBitmap (best for huge 12MP–108MP gallery photos)
+      if (typeof window.createImageBitmap === 'function') {
+        // Attempt 1A: Downsample directly inside browser's native decoder to prevent OOM on 50MP–108MP cameras
+        try {
+          const rawBmp = await createImageBitmap(file);
+          try {
+            const out = drawSourceToDataUrl(rawBmp, rawBmp.width, rawBmp.height, maxDim, mimeType, quality);
+            return out;
+          } finally {
+            if (typeof rawBmp.close === 'function') rawBmp.close();
+          }
+        } catch (e1) {
+          // Attempt 1B: Some very large photos exceed GPU texture size unless resized during decode
+          try {
+            const resizedBmp = await createImageBitmap(file, { resizeWidth: maxDim, resizeQuality: 'high' });
+            try {
+              const out = drawSourceToDataUrl(resizedBmp, resizedBmp.width, resizedBmp.height, maxDim, mimeType, quality);
+              return out;
+            } finally {
+              if (typeof resizedBmp.close === 'function') resizedBmp.close();
+            }
+          } catch (e2) {
+            // Fall through to Engine 2
+          }
+        }
+      }
+
+      // ENGINE 2: Blob Object URL + Image (zero Base64 RAM spike)
+      try {
+        return await loadViaObjectUrl(file, maxDim, mimeType, quality);
+      } catch (e3) {
+        // Fall through to Engine 3
+      }
+
+      // ENGINE 3: FileReader DataURL fallback (legacy WebViews)
+      return await loadViaFileReader(file, maxDim, mimeType, quality);
     }
 
-    function compressImageFile(file, maxDim, quality, callback) {
-      const reader = new FileReader();
-      reader.onload = (e) => {
+    function drawSourceToDataUrl(source, srcW, srcH, maxDim, mimeType, quality) {
+      if (!srcW || !srcH) throw new Error('Invalid image dimensions');
+      let w = srcW;
+      let h = srcH;
+      if (w > maxDim || h > maxDim) {
+        const ratio = Math.min(maxDim / w, maxDim / h);
+        w = Math.max(1, Math.round(w * ratio));
+        h = Math.max(1, Math.round(h * ratio));
+      }
+
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) throw new Error('Canvas context unavailable');
+
+      if (mimeType === 'image/jpeg') {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+      }
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(source, 0, 0, w, h);
+
+      const dataUrl = canvas.toDataURL(mimeType, quality);
+      // Immediately release GPU/RAM buffer on mobile devices
+      canvas.width = 0;
+      canvas.height = 0;
+
+      if (!dataUrl || dataUrl === 'data:,') throw new Error('Canvas export failed');
+      return { dataUrl, width: w, height: h };
+    }
+
+    function loadViaObjectUrl(file, maxDim, mimeType, quality) {
+      return new Promise((resolve, reject) => {
+        const URLObj = window.URL || window.webkitURL;
+        if (!URLObj || !URLObj.createObjectURL) return reject(new Error('No ObjectURL'));
+        const objUrl = URLObj.createObjectURL(file);
         const img = new Image();
         img.onload = () => {
-          let w = img.width;
-          let h = img.height;
-          if (w > maxDim || h > maxDim) {
-            if (w >= h) {
-              h = Math.round((h * maxDim) / w);
-              w = maxDim;
-            } else {
-              w = Math.round((w * maxDim) / h);
-              h = maxDim;
-            }
+          try {
+            const w = img.naturalWidth || img.width;
+            const h = img.naturalHeight || img.height;
+            const result = drawSourceToDataUrl(img, w, h, maxDim, mimeType, quality);
+            URLObj.revokeObjectURL(objUrl);
+            resolve(result);
+          } catch (err) {
+            URLObj.revokeObjectURL(objUrl);
+            reject(err);
           }
-          const canvas = document.createElement('canvas');
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext('2d');
-          ctx.fillStyle = '#ffffff';
-          ctx.fillRect(0, 0, w, h);
-          ctx.drawImage(img, 0, 0, w, h);
-          const dataUrl = canvas.toDataURL('image/jpeg', quality);
-          callback({ dataUrl, width: w, height: h });
         };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
+        img.onerror = () => {
+          URLObj.revokeObjectURL(objUrl);
+          reject(new Error('ObjectURL load error'));
+        };
+        img.src = objUrl;
+      });
+    }
+
+    function loadViaFileReader(file, maxDim, mimeType, quality) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const w = img.naturalWidth || img.width;
+              const h = img.naturalHeight || img.height;
+              resolve(drawSourceToDataUrl(img, w, h, maxDim, mimeType, quality));
+            } catch (err) {
+              reject(err);
+            }
+          };
+          img.onerror = () => reject(new Error('FileReader image decode error'));
+          img.src = e.target.result;
+        };
+        reader.onerror = () => reject(new Error('FileReader read error'));
+        reader.readAsDataURL(file);
+      });
     }
 
     function renderPhotoPreviews() {
@@ -1662,9 +2126,14 @@
     }
 
     // =========================================================================
-    // SUBMIT & STRICT 2-PAGE A4 LANDSCAPE PDF GENERATION
+    // SUBMIT & STRICT 2-PAGE A4 LANDSCAPE PDF GENERATION (WITH LOGO SPACE)
     // =========================================================================
     function submitAndGeneratePDF() {
+      if (isProcessingPhotos) {
+        alert('Please wait a moment while your high-resolution photo finishes optimizing.');
+        return;
+      }
+
       saveProfile();
 
       const markedCount = Object.values(checklistState).filter(x => x.status !== '').length;
@@ -1694,7 +2163,7 @@
         rows.push([{
           content: sec.title,
           colSpan: 4,
-          styles: { fillColor: [226, 232, 240], textColor: [15, 23, 42], fontStyle: 'bold', fontSize: 6.7, cellPadding: { top: 1.0, bottom: 1.0, left: 1.5, right: 1.5 } }
+          styles: { fillColor: [226, 232, 240], textColor: [15, 23, 42], fontStyle: 'bold', fontSize: 6.7, cellPadding: { top: 0.95, bottom: 0.95, left: 1.5, right: 1.5 } }
         }]);
         sec.items.forEach(item => {
           const st = checklistState[item.uid].status;
@@ -1720,7 +2189,7 @@
           textColor: [255, 255, 255],
           fontStyle: 'bold',
           fontSize: 6.8,
-          cellPadding: { top: 1.1, bottom: 1.1, left: 1.2, right: 1.2 }
+          cellPadding: { top: 1.05, bottom: 1.05, left: 1.2, right: 1.2 }
         },
         styles: {
           fontSize: fontSize,
@@ -1754,6 +2223,32 @@
         }
       });
       return doc.lastAutoTable.finalY;
+    }
+
+    function drawPdfLogoBox(doc, boxX, boxY, boxW, boxH, showPlaceholder) {
+      doc.setFillColor(255, 255, 255);
+      doc.setDrawColor(203, 213, 225);
+      doc.roundedRect(boxX, boxY, boxW, boxH, 1.5, 1.5, 'FD');
+
+      if (currentLogo && currentLogo.dataUrl) {
+        const pad = 1.0;
+        const availW = boxW - pad * 2;
+        const availH = boxH - pad * 2;
+        const ratio = Math.min(availW / currentLogo.width, availH / currentLogo.height);
+        const drawW = currentLogo.width * ratio;
+        const drawH = currentLogo.height * ratio;
+        const imgX = boxX + (boxW - drawW) / 2;
+        const imgY = boxY + (boxH - drawH) / 2;
+        try {
+          doc.addImage(currentLogo.dataUrl, currentLogo.format || 'PNG', imgX, imgY, drawW, drawH);
+        } catch (e) {}
+      } else if (showPlaceholder) {
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(6.2);
+        doc.setTextColor(148, 163, 184);
+        doc.text('COMPANY', boxX + boxW / 2, boxY + boxH / 2 - 0.8, { align: 'center' });
+        doc.text('LOGO', boxX + boxW / 2, boxY + boxH / 2 + 2.2, { align: 'center' });
+      }
     }
 
     function generatePDF() {
@@ -1816,15 +2311,19 @@
       const tCol = tagColors[currentTag] || tagColors.GREEN;
 
       // =======================================================================
-      // PAGE 1 — HEADER + METADATA + KPI STRIP + CATEGORIES 1–6 (2 COLUMNS)
+      // PAGE 1 — HEADER (WITH LOGO SLOT) + METADATA + KPI + CATEGORIES 1–6
       // =======================================================================
       doc.setFillColor(15, 76, 129);
-      doc.rect(marginX, 6, contentW, 12.5, 'F');
+      doc.rect(marginX, 6, contentW, 13.8, 'F');
 
+      // Dedicated Logo Box on Left of Banner (26mm x 11.4mm)
+      drawPdfLogoBox(doc, marginX + 1.5, 7.2, 26, 11.4, true);
+
+      const titleX = marginX + 30.5;
       doc.setTextColor(255, 255, 255);
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(12);
-      doc.text('SCAFFOLDING INSPECTION CHECKLIST REPORT', marginX + 3.5, 11.8);
+      doc.text('SCAFFOLDING INSPECTION CHECKLIST REPORT', titleX, 12.4);
 
       const subParts = [];
       if (company) subParts.push(company);
@@ -1834,24 +2333,24 @@
 
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(7.8);
-      doc.text(doc.splitTextToSize(subText, contentW - 60)[0], marginX + 3.5, 16.6);
+      doc.text(doc.splitTextToSize(subText, contentW - 88)[0], titleX, 17.5);
 
       // Status Badge
       doc.setFillColor(...tCol.bg);
-      doc.roundedRect(pageW - marginX - 50, 7.8, 47, 9, 1.8, 1.8, 'F');
+      doc.roundedRect(pageW - marginX - 50, 8.4, 47, 9, 1.8, 1.8, 'F');
       doc.setTextColor(255, 255, 255);
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(8);
-      doc.text(tCol.label, pageW - marginX - 26.5, 13.4, { align: 'center' });
+      doc.text(tCol.label, pageW - marginX - 26.5, 14.0, { align: 'center' });
 
       // 6-Column Compact Metadata Grid (5 Rows)
       doc.autoTable({
-        startY: 20,
+        startY: 21.2,
         margin: { left: marginX, right: marginX },
         theme: 'grid',
         styles: {
           fontSize: 6.9,
-          cellPadding: { top: 1.2, bottom: 1.2, left: 1.6, right: 1.6 },
+          cellPadding: { top: 1.15, bottom: 1.15, left: 1.6, right: 1.6 },
           textColor: [15, 23, 42],
           lineColor: [203, 213, 225],
           lineWidth: 0.18,
@@ -1875,57 +2374,64 @@
       });
 
       // KPI Summary Strip
-      let p1Y = doc.lastAutoTable.finalY + 2;
+      let p1Y = doc.lastAutoTable.finalY + 1.8;
       doc.setFillColor(248, 250, 252);
       doc.setDrawColor(203, 213, 225);
-      doc.rect(marginX, p1Y, contentW, 6.2, 'FD');
+      doc.rect(marginX, p1Y, contentW, 6.0, 'FD');
 
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(7.4);
       doc.setTextColor(15, 23, 42);
-      doc.text(`TOTAL CRITERIA: ${total}`, marginX + 3.5, p1Y + 4.2);
+      doc.text(`TOTAL CRITERIA: ${total}`, marginX + 3.5, p1Y + 4.1);
       doc.setTextColor(22, 101, 52);
-      doc.text(`YES (SAFE): ${yesCount}`, marginX + 54, p1Y + 4.2);
+      doc.text(`YES (SAFE): ${yesCount}`, marginX + 54, p1Y + 4.1);
       doc.setTextColor(153, 27, 27);
-      doc.text(`NO (DEFECT): ${noCount}`, marginX + 98, p1Y + 4.2);
+      doc.text(`NO (DEFECT): ${noCount}`, marginX + 98, p1Y + 4.1);
       doc.setTextColor(71, 85, 105);
-      doc.text(`N/A: ${naCount}   |   UNMARKED: ${pending}`, marginX + 145, p1Y + 4.2);
+      doc.text(`N/A: ${naCount}   |   UNMARKED: ${pending}`, marginX + 145, p1Y + 4.1);
       doc.setTextColor(15, 76, 129);
-      doc.text(`COMPLIANCE SCORE: ${score}%`, pageW - marginX - 3.5, p1Y + 4.2, { align: 'right' });
+      doc.text(`COMPLIANCE SCORE: ${score}%`, pageW - marginX - 3.5, p1Y + 4.1, { align: 'right' });
 
-      // Page 1 Checklist: Left = Categories 1–3 (21 items), Right = Categories 4–6 (18 items)
-      const p1TableY = p1Y + 7.8;
+      // Page 1 Checklist: Left = Categories 1–3, Right = Categories 4–6
+      const p1TableY = p1Y + 7.5;
       doc.setPage(1);
-      renderChecklistColumn(doc, CHECKLIST_SECTIONS.slice(0, 3), p1TableY, marginX, leftColRight, 6.6, 0.95);
+      renderChecklistColumn(doc, CHECKLIST_SECTIONS.slice(0, 3), p1TableY, marginX, leftColRight, 6.55, 0.9);
       doc.setPage(1);
-      renderChecklistColumn(doc, CHECKLIST_SECTIONS.slice(3, 6), p1TableY, rightColLeft, marginX, 6.6, 0.95);
+      renderChecklistColumn(doc, CHECKLIST_SECTIONS.slice(3, 6), p1TableY, rightColLeft, marginX, 6.55, 0.9);
 
       // =======================================================================
-      // PAGE 2 — HEADER + CATEGORIES 7–12 (2 COLUMNS) + PHOTOS + COMMENTS + SIGN
+      // PAGE 2 — HEADER + CATEGORIES 7–12 + PHOTOS + COMMENTS + SIGNATURES
       // =======================================================================
       doc.addPage('a4', 'landscape');
       doc.setPage(2);
 
-      // Compact Page 2 Header Strip
+      // Compact Page 2 Header Strip (with mini logo if logo is loaded)
       doc.setFillColor(15, 76, 129);
-      doc.rect(marginX, 6, contentW, 8.2, 'F');
+      doc.rect(marginX, 6, contentW, 8.4, 'F');
+
+      let p2TitleX = marginX + 3.5;
+      if (currentLogo && currentLogo.dataUrl) {
+        drawPdfLogoBox(doc, marginX + 1.2, 6.8, 15, 6.8, false);
+        p2TitleX = marginX + 18.5;
+      }
+
       doc.setTextColor(255, 255, 255);
       doc.setFont('helvetica', 'bold');
-      doc.setFontSize(9.5);
-      doc.text('SCAFFOLDING INSPECTION CHECKLIST (CONTINUED — PART 2 OF 2)', marginX + 3.5, 11.3);
+      doc.setFontSize(9.4);
+      doc.text('SCAFFOLDING INSPECTION CHECKLIST (CONTINUED — PART 2 OF 2)', p2TitleX, 11.4);
 
       doc.setFont('helvetica', 'normal');
-      doc.setFontSize(7.6);
-      doc.text(`Ref/Tag: ${refNo}  |  Area: ${areaLoc}  |  Date: ${inspDate}`, pageW - marginX - 54, 11.2, { align: 'right' });
+      doc.setFontSize(7.5);
+      doc.text(`Ref/Tag: ${refNo}  |  Area: ${areaLoc}  |  Date: ${inspDate}`, pageW - marginX - 54, 11.3, { align: 'right' });
 
       doc.setFillColor(...tCol.bg);
-      doc.roundedRect(pageW - marginX - 49, 7.1, 46, 6, 1.5, 1.5, 'F');
+      doc.roundedRect(pageW - marginX - 49, 7.2, 46, 6, 1.5, 1.5, 'F');
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(7.2);
-      doc.text(tCol.label, pageW - marginX - 26, 11.0, { align: 'center' });
+      doc.text(tCol.label, pageW - marginX - 26, 11.1, { align: 'center' });
 
-      // Page 2 Checklist: Left = Categories 7–9 (22 items), Right = Categories 10–12 (20 items)
-      const p2TableY = 15.6;
+      // Page 2 Checklist: Left = Categories 7–9, Right = Categories 10–12
+      const p2TableY = 15.8;
       const left2EndY = renderChecklistColumn(doc, CHECKLIST_SECTIONS.slice(6, 9), p2TableY, marginX, leftColRight, 6.3, 0.78);
       doc.setPage(2);
       const right2EndY = renderChecklistColumn(doc, CHECKLIST_SECTIONS.slice(9, 12), p2TableY, rightColLeft, marginX, 6.3, 0.78);
@@ -1933,12 +2439,12 @@
       // ---- PAGE 2 BOTTOM ZONE (PHOTOS LEFT | COMMENTS & SIGNATURES RIGHT) ----
       doc.setPage(2);
       const bottomStartY = Math.min(Math.max(left2EndY, right2EndY) + 3, 140);
-      const bottomLimitY = pageH - 10; // 200mm (leaves 10mm for clean footer)
+      const bottomLimitY = pageH - 10;
       const bottomH = Math.max(54, bottomLimitY - bottomStartY);
 
       const photoPanelW = 143;
       const rightPanelX = marginX + photoPanelW + 4;
-      const rightPanelW = contentW - photoPanelW - 4; // 134mm
+      const rightPanelW = contentW - photoPanelW - 4;
 
       // LEFT PANEL: SCAFFOLD SITE PHOTOGRAPH EVIDENCE
       doc.setFillColor(15, 76, 129);
@@ -2061,13 +2567,12 @@
       // =======================================================================
       // FOOTER ON BOTH PAGES + DISCREET BOTTOM-RIGHT CUSTOM APP CONTACT LINK
       // =======================================================================
-      // Guarantee strictly 2 pages (remove any stray page if created)
       while (doc.internal.getNumberOfPages() > 2) {
         doc.deletePage(doc.internal.getNumberOfPages());
       }
 
       const totalPages = doc.internal.getNumberOfPages();
-      const promoText = 'Want this app customized for your company? Contact: +91 80073 89008';
+      const promoText = `Want this app customized for your company? Contact: ${CLIENT_CONFIG.contactPhoneDisplay}`;
 
       for (let i = 1; i <= totalPages; i++) {
         doc.setPage(i);
@@ -2075,21 +2580,20 @@
         doc.setLineWidth(0.2);
         doc.line(marginX, pageH - 8.2, pageW - marginX, pageH - 8.2);
 
-        // Left corner: Document metadata & page number
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(6.8);
         doc.setTextColor(100, 116, 139);
         doc.text(`Scaffolding Inspection Checklist  |  Ref/Tag: ${refNo}  |  Page ${i} of ${totalPages}`, marginX, pageH - 4.2);
 
-        // Right corner: Discreet, clickable custom-app inquiry CTA
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(6.8);
-        doc.setTextColor(15, 76, 129);
-        doc.text(promoText, pageW - marginX, pageH - 4.2, { align: 'right' });
+        if (CLIENT_CONFIG.showPromoFooter) {
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(6.8);
+          doc.setTextColor(15, 76, 129);
+          doc.text(promoText, pageW - marginX, pageH - 4.2, { align: 'right' });
 
-        // Make the corner CTA clickable in PDF viewers
-        const promoW = doc.getTextWidth(promoText);
-        doc.link(pageW - marginX - promoW, pageH - 7.2, promoW, 4.5, { url: CUSTOM_APP_WA_URL });
+          const promoW = doc.getTextWidth(promoText);
+          doc.link(pageW - marginX - promoW, pageH - 7.2, promoW, 4.5, { url: CUSTOM_APP_WA_URL });
+        }
       }
 
       const safeRef = refNo.replace(/[^a-zA-Z0-9_-]/g, '_');
@@ -2134,13 +2638,14 @@
     }
 
     function resetFormPrompt() {
-      if (!confirm('Reset current checklist, comments, and photos for a new scaffold? (Company, Project & Inspector details will remain saved)')) return;
+      if (!confirm('Reset current checklist, comments, and photos for a new scaffold? (Company, Logo, Project & Inspector details will remain saved)')) return;
       ['areaLocation', 'referenceNo', 'ladderNo', 'dateErected', 'dateDismantle', 'ptwNo', 'structureTypeOther', 'designTypeOther', 'descriptionOther', 'dimL', 'dimW', 'dimH', 'supervisorName', 'inspectionResults', 'additionalComments'].forEach(id => {
         document.getElementById(id).value = '';
       });
       document.getElementById('dimVol').value = '0.00';
       attachedPhotos = [];
       renderPhotoPreviews();
+      showPhotoStatus('');
       clearSignature();
       markAllGlobal('');
       initDates();
@@ -2148,4 +2653,4 @@
     }
   </script>
 </body>
-  </html>
+                                                                                                                  </html>
