@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Scaffolding Inspection Checklist — Daily Report</title>
+
+  <!-- Vector PDF Libraries (jsPDF + AutoTable) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #0f4c81;
+      --primary-hover: #0a365c;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --green-text: #166534;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --red-text: #991b1b;
+      --yellow: #d97706;
+      --yellow-bg: #fef3c7;
+      --yellow-text: #92400e;
+      --na-bg: #e2e8f0;
+      --na-text: #334155;
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 90px;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: #ffffff;
+      border-bottom: 2px solid var(--primary);
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      color: var(--primary);
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+    .live-pill.green { background: var(--green-bg); color: var(--green-text); border-color: #86efac; }
+    .live-pill.yellow { background: var(--yellow-bg); color: var(--yellow-text); border-color: #fcd34d; }
+    .live-pill.red { background: var(--red-bg); color: var(--red-text); border-color: #fca5a5; }
+
+    /* Main Container */
+    .container {
+      max-width: 920px;
+      margin: 16px auto;
+      padding: 0 12px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Form Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .grid .full-sm { grid-column: span 2; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: #ffffff;
+      font-family: inherit;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.12);
+    }
+
+    .field input[readonly] {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* KPI Strip */
+    .kpi-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 600px) {
+      .kpi-bar { grid-template-columns: repeat(3, 1fr); }
+    }
+    .kpi-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+    .kpi-box .num { font-size: 1.2rem; font-weight: 800; line-height: 1.1; }
+    .kpi-box .lbl { font-size: 0.68rem; color: var(--muted); font-weight: 600; text-transform: uppercase; margin-top: 2px; }
+    .kpi-pass .num { color: var(--green); }
+    .kpi-fail .num { color: var(--red); }
+    .kpi-na .num { color: var(--muted); }
+    .kpi-score .num { color: var(--primary); }
+
+    /* Checklist Styling */
+    .chk-section {
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .chk-sec-head {
+      background: #f1f5f9;
+      padding: 9px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chk-sec-head span {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .btn-mini {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: var(--primary);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn-mini:hover { background: #e2e8f0; }
+
+    .chk-item {
+      padding: 11px 12px;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #ffffff;
+      transition: background 0.15s;
+    }
+    .chk-item:last-child { border-bottom: none; }
+    .chk-item.state-fail { background: #fff5f5; }
+    .chk-item.state-pass { background: #fafffc; }
+
+    .chk-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .chk-row { flex-direction: column; align-items: stretch; gap: 8px; }
+    }
+
+    .chk-text {
+      font-size: 0.88rem;
+      color: #1e293b;
+      flex: 1;
+    }
+    .chk-num {
+      display: inline-block;
+      min-width: 24px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .chk-btns {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .chk-btn {
+      min-width: 56px;
+      height: 36px;
+      border-radius: 7px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: #64748b;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      transition: all 0.12s;
+    }
+    @media (max-width: 640px) {
+      .chk-btn { flex: 1; height: 40px; }
+    }
+
+    .chk-btn.pass.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(22, 163, 74, 0.3);
+    }
+
+    .chk-btn.fail.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(220, 38, 38, 0.3);
+    }
+
+    .chk-btn.na.active {
+      background: #475569;
+      border-color: #475569;
+      color: #ffffff;
+    }
+
+    .chk-remark {
+      width: 100%;
+      padding: 6px 9px;
+      font-size: 0.8rem;
+      border: 1px dashed #cbd5e1;
+      border-radius: 6px;
+      background: #ffffff;
+      color: var(--text);
+    }
+    .chk-item.state-fail .chk-remark {
+      border: 1px solid #f87171;
+      background: #ffffff;
+    }
+
+    /* Tag Decision Selector */
+    .tag-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 600px) {
+      .tag-grid { grid-template-columns: 1fr; }
+    }
+
+    .tag-card {
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s;
+      background: #ffffff;
+    }
+    .tag-card .t-title { font-weight: 800; font-size: 0.9rem; }
+    .tag-card .t-sub { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+
+    .tag-card.t-green.selected { border-color: var(--green); background: var(--green-bg); color: var(--green-text); }
+    .tag-card.t-yellow.selected { border-color: var(--yellow); background: var(--yellow-bg); color: var(--yellow-text); }
+    .tag-card.t-red.selected { border-color: var(--red); background: var(--red-bg); color: var(--red-text); }
+
+    /* Photo Section */
+    .photo-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 480px) {
+      .photo-actions { grid-template-columns: 1fr; }
+    }
+
+    .photo-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 14px;
+      border-radius: 8px;
+      border: 2px dashed var(--primary);
+      background: #f0f7ff;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .photo-btn:hover { background: #e0efff; }
+    .photo-btn.secondary {
+      border-color: #64748b;
+      background: #f8fafc;
+      color: #334155;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .photo-box {
+      position: relative;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+    .photo-box img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-meta {
+      padding: 7px 10px;
+      font-size: 0.74rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #ffffff;
+    }
+    .btn-del-photo {
+      background: var(--red-bg);
+      color: var(--red-text);
+      border: none;
+      padding: 4px 8px;
+      border-radius: 5px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Signature Canvas */
+    .sig-wrap {
+      border: 1.5px dashed #94a3b8;
+      border-radius: 8px;
+      background: #ffffff;
+      position: relative;
+      touch-action: none;
+    }
+    #sigCanvas {
+      width: 100%;
+      height: 120px;
+      display: block;
+      cursor: crosshair;
+    }
+    .sig-hint {
+      position: absolute;
+      bottom: 6px;
+      left: 10px;
+      font-size: 0.7rem;
+      color: #94a3b8;
+      pointer-events: none;
+    }
+
+    /* Bottom Action Bar */
+    .sticky-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      box-shadow: 0 -4px 12px rgba(15, 23, 42, 0.08);
+      z-index: 60;
+    }
+    .footer-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn-submit {
+      flex: 1;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 13px 18px;
+      border-radius: 8px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-submit:hover { background: var(--primary-hover); }
+    .btn-reset {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      padding: 13px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #ffffff;
+      border-radius: 12px;
+      max-width: 440px;
+      width: 100%;
+      padding: 22px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+    }
+    .modal h2 { font-size: 1.15rem; color: var(--green-text); margin-bottom: 6px; }
+    .modal p { font-size: 0.88rem; color: var(--muted); margin-bottom: 16px; }
+    .modal-btns { display: flex; flex-direction: column; gap: 8px; }
+    .btn-wa {
+      background: #16a34a;
+      color: #ffffff;
+      border: none;
+      padding: 11px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .btn-outline {
+      background: #ffffff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .btn-gray {
+      background: #f1f5f9;
+      color: #334155;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .helper-note {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>SCAFFOLDING INSPECTION CHECKLIST</h1>
+        <p>Daily Field Inspection &amp; Instant PDF Certificate</p>
+      </div>
+      <div id="liveTagPill" class="live-pill green">GREEN TAG — SAFE FOR USE</div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. Site & Scaffold Details -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title">1. Scaffold &amp; Inspection Details</div>
+        <span style="font-size:0.75rem;color:var(--muted);">Fields are flexible — fill what applies</span>
+      </div>
+
+      <div class="grid">
+        <div class="field full-sm">
+          <label>Company / Contractor Name</label>
+          <input type="text" id="companyName" placeholder="e.g., SGB BrandSafway Pvt Ltd" />
+        </div>
+        <div class="field full-sm">
+          <label>Project / Plant Site Name</label>
+          <input type="text" id="siteName" placeholder="e.g., Main Industrial Plant" />
+        </div>
+        <div class="field">
+          <label>Inspection Date</label>
+          <input type="date" id="inspDate" />
+        </div>
+        <div class="field">
+          <label>Inspection Time (24-Hr)</label>
+          <input type="time" id="inspTime" />
+        </div>
+        <div class="field">
+          <label>Next Due Date (+7 Days)</label>
+          <input type="date" id="nextDueDate" />
+        </div>
+        <div class="field">
+          <label>Shift</label>
+          <select id="shift">
+            <option value="General">General</option>
+            <option value="Day">Day</option>
+            <option value="Night">Night</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Inspection Type</label>
+          <select id="inspType">
+            <option value="Initial / Handover">Initial / Handover</option>
+            <option value="7-Day Periodic">7-Day Periodic Re-inspection</option>
+            <option value="Post-Modification">Post-Modification / Alteration</option>
+            <option value="Post-Adverse Weather">Post-Adverse Weather</option>
+            <option value="Spot Safety Audit">Spot Safety Audit</option>
+            <option value="Pre-Dismantling">Pre-Dismantling Check</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Scaffold Tag No.</label>
+          <input type="text" id="tagNo" placeholder="e.g., SCF-104" />
+        </div>
+        <div class="field">
+          <label>Area / Zone</label>
+          <input type="text" id="area" placeholder="e.g., Pipe Rack A / Zone 1" />
+        </div>
+        <div class="field">
+          <label>Department</label>
+          <select id="department">
+            <option value="PIPING">PIPING</option>
+            <option value="STRUCTURAL">STRUCTURAL</option>
+            <option value="MECHANICAL">MECHANICAL</option>
+            <option value="ELECTRICAL">ELECTRICAL</option>
+            <option value="EQUIPMENT">EQUIPMENT</option>
+            <option value="CIVIL">CIVIL</option>
+            <option value="INSULATION / PAINTING">INSULATION / PAINTING</option>
+            <option value="OTHER">OTHER</option>
+          </select>
+        </div>
+        <div class="field full-sm">
+          <label>Exact Work Location / Column / Equipment</label>
+          <input type="text" id="location" placeholder="e.g., Column C-12, North Side" />
+        </div>
+        <div class="field">
+          <label>Scaffold Type</label>
+          <select id="scaffType">
+            <option value="Cuplock System">Cuplock System</option>
+            <option value="Ringlock System">Ringlock System</option>
+            <option value="Tube & Coupler">Tube &amp; Coupler</option>
+            <option value="Independent Tied">Independent Tied</option>
+            <option value="Mobile Tower">Mobile Tower</option>
+            <option value="Birdcage">Birdcage</option>
+            <option value="Cantilever">Cantilever</option>
+            <option value="Hanging / Suspended">Hanging / Suspended</option>
+            <option value="Stair Tower">Stair Tower</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Duty Class / SWL</label>
+          <select id="dutyClass">
+            <option value="Light Duty (150 kg/m²)">Light Duty (150 kg/m²)</option>
+            <option value="Medium Duty (200 kg/m²)" selected>Medium Duty (200 kg/m²)</option>
+            <option value="Heavy Duty (250–300 kg/m²)">Heavy Duty (250–300 kg/m²)</option>
+            <option value="Special Duty (Engineered)">Special Duty (Engineered)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Elevation Level</label>
+          <select id="elevation">
+            <option value="0 to 10 m">0 to 10 m</option>
+            <option value="10 to 20 m">10 to 20 m</option>
+            <option value="20 to 30 m">20 to 30 m</option>
+            <option value="Above 30 m">Above 30 m</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Permit No. (PTW)</label>
+          <input type="text" id="ptwNo" placeholder="Optional" />
+        </div>
+      </div>
+
+      <!-- Dimensions Row -->
+      <div style="margin-top:12px; padding-top:12px; border-top:1px dashed var(--border);">
+        <div class="grid-4">
+          <div class="field">
+            <label>Length (m)</label>
+            <input type="number" step="0.1" id="dimL" placeholder="0" oninput="calcVol()" />
+          </div>
+          <div class="field">
+            <label>Width (m)</label>
+            <input type="number" step="0.1" id="dimW" placeholder="0" oninput="calcVol()" />
+          </div>
+          <div class="field">
+            <label>Height (m)</label>
+            <input type="number" step="0.1" id="dimH" placeholder="0" oninput="calcVol()" />
+          </div>
+          <div class="field">
+            <label>Volume (m³)</label>
+            <input type="text" id="dimVol" readonly value="0.00" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Personnel Row -->
+      <div class="grid" style="margin-top:12px; padding-top:12px; border-top:1px dashed var(--border);">
+        <div class="field">
+          <label>Inspector Name</label>
+          <input type="text" id="inspectorName" placeholder="Scaffolding Inspector Name" />
+        </div>
+        <div class="field">
+          <label>Inspector Cert / ID No.</label>
+          <input type="text" id="inspectorCert" placeholder="e.g., CISRS / ID No." />
+        </div>
+        <div class="field">
+          <label>Erected By (Supervisor)</label>
+          <input type="text" id="supervisorName" placeholder="Supervisor Name" />
+        </div>
+        <div class="field">
+          <label>Client / Area Engineer</label>
+          <input type="text" id="clientEng" placeholder="Client Safety / Area Eng." />
+        </div>
+      </div>
+    </section>
+
+    <!-- Live KPI Strip -->
+    <div class="kpi-bar">
+      <div class="kpi-box">
+        <div class="num" id="kpiTotal">24</div>
+        <div class="lbl">Criteria</div>
+      </div>
+      <div class="kpi-box kpi-pass">
+        <div class="num" id="kpiPass">0</div>
+        <div class="lbl">✓ Pass</div>
+      </div>
+      <div class="kpi-box kpi-fail">
+        <div class="num" id="kpiFail">0</div>
+        <div class="lbl">✕ Fail</div>
+      </div>
+      <div class="kpi-box kpi-na">
+        <div class="num" id="kpiNA">0</div>
+        <div class="lbl">N/A</div>
+      </div>
+      <div class="kpi-box kpi-score">
+        <div class="num" id="kpiScore">0%</div>
+        <div class="lbl">Score</div>
+      </div>
+    </div>
+
+    <!-- 2. 24-Point Scaffolding Inspection Checklist -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title">2. Scaffolding Safety Inspection Checklist (✓ / ✕ / N/A)</div>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn-mini" onclick="markAllGlobal('PASS')">✓ Mark All Pass</button>
+          <button type="button" class="btn-mini" onclick="markAllGlobal('')">Clear All</button>
+        </div>
+      </div>
+
+      <div id="checklistContainer"></div>
+    </section>
+
+    <!-- 3. Tag Status Decision & Observations -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title">3. Tag Decision &amp; Corrective Remarks</div>
+      </div>
+
+      <div class="tag-grid">
+        <div class="tag-card t-green selected" id="tagBtnGREEN" onclick="setTag('GREEN', true)">
+          <div class="t-title">✓ GREEN TAG</div>
+          <div class="t-sub">Safe for Use — Full Compliance</div>
+        </div>
+        <div class="tag-card t-yellow" id="tagBtnYELLOW" onclick="setTag('YELLOW', true)">
+          <div class="t-title">⚠ YELLOW TAG</div>
+          <div class="t-sub">Conditional / Full Harness Required</div>
+        </div>
+        <div class="tag-card t-red" id="tagBtnRED" onclick="setTag('RED', true)">
+          <div class="t-title">✕ RED TAG</div>
+          <div class="t-sub">Unsafe — Do Not Use / Rectify</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Overall Observations / Defects / Corrective Action Required</label>
+        <textarea id="overallRemarks" rows="3" placeholder="Mention any defects found, modifications required, or special safety instructions..."></textarea>
+      </div>
+    </section>
+
+    <!-- 4. Scaffold Photo Capture / Upload -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title">4. Scaffold Site Photo (Camera or Upload)</div>
+        <span id="photoCounter" style="font-size:0.78rem; font-weight:700; color:var(--primary);">0 / 2 Attached</span>
+      </div>
+
+      <div class="photo-actions">
+        <label class="photo-btn" for="cameraInput">
+          <span>📷</span> Take Photo (Camera)
+        </label>
+        <label class="photo-btn secondary" for="galleryInput">
+          <span>🖼️</span> Upload from Gallery
+        </label>
+      </div>
+
+      <!-- Hidden File Inputs -->
+      <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none;" onchange="handlePhotoFiles(this.files)" />
+      <input type="file" id="galleryInput" accept="image/*" multiple style="display:none;" onchange="handlePhotoFiles(this.files)" />
+
+      <div id="photoPreviewGrid" class="photo-grid"></div>
+      <p class="helper-note">Attach up to 2 photos (e.g., Full Scaffold View &amp; Scafftag / Defect Close-up). Photos are automatically resized and embedded in the downloaded PDF.</p>
+    </section>
+
+    <!-- 5. Inspector Digital Signature -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title">5. Inspector Signature (Optional)</div>
+        <button type="button" class="btn-mini" onclick="clearSignature()">Clear Sign</button>
+      </div>
+      <div class="sig-wrap">
+        <canvas id="sigCanvas"></canvas>
+        <div class="sig-hint">Sign here with finger or mouse</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Fixed Bottom Submit Bar -->
+  <div class="sticky-footer">
+    <div class="footer-inner">
+      <button type="button" class="btn-reset" onclick="resetFormPrompt()">Reset</button>
+      <button type="button" class="btn-submit" id="submitBtn" onclick="submitAndGeneratePDF()">
+        <span>📄</span> Submit &amp; Auto-Download PDF
+      </button>
+    </div>
+  </div>
+
+  <!-- Post-Submit Success Modal -->
+  <div class="modal-backdrop" id="successModal">
+    <div class="modal">
+      <h2>✓ Inspection PDF Downloaded!</h2>
+      <p id="modalSummaryText">Your scaffolding inspection checklist report with site photo has been generated and downloaded.</p>
+      <div class="modal-btns">
+        <button type="button" class="btn-outline" onclick="generatePDF()">⬇ Download PDF Again</button>
+        <button type="button" class="btn-wa" onclick="shareWhatsApp()">💬 Share Summary on WhatsApp</button>
+        <button type="button" class="btn-gray" onclick="closeModal()">Close / Keep Editing</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 24-POINT INDUSTRIAL SCAFFOLDING INSPECTION CHECKLIST (CISRS / OSHA / IS 3696)
+    // =========================================================================
+    const CHECKLIST_SECTIONS = [
+      {
+        title: "A. Foundation & Base Support",
+        items: [
+          { id: 1, text: "Ground / surface is firm, level, compacted & free from excavation, soft soil, or waterlogging." },
+          { id: 2, text: "Sole boards / timber sills provided on soft or uneven ground (min. 225mm width) supporting standards." },
+          { id: 3, text: "Base plates (min. 150x150mm) installed under every standard and properly centered." },
+          { id: 4, text: "Adjustable base jacks seated properly; spindle extension within safe limit (max 600mm, min 150mm inside pipe)." }
+        ]
+      },
+      {
+        title: "B. Standards, Ledgers, Transoms & Materials",
+        items: [
+          { id: 5, text: "All tubes, couplers, boards & components free from heavy corrosion, bends, cracks, or oil/grease." },
+          { id: 6, text: "Standards (verticals) are plumb, bay spacing correct, and joints staggered with sleeve couplers/spigots." },
+          { id: 7, text: "Ledgers (horizontals) & transoms level, properly seated, and lift height within safe limit (max 2.0m typical)." },
+          { id: 8, text: "All right-angle couplers, swivel couplers, and Cuplock/Ringlock nodes locked & properly tightened." }
+        ]
+      },
+      {
+        title: "C. Bracing, Ties & Stability",
+        items: [
+          { id: 9, text: "Facade (sway) bracing and ledger (cross) bracing installed continuously from base to top." },
+          { id: 10, text: "Scaffold securely tied/anchored to permanent structure (or freestanding height-to-base ratio within 4:1)." },
+          { id: 11, text: "Special / cantilever / hanging scaffold erected strictly per approved design drawing (if applicable)." },
+          { id: 12, text: "Mobile tower castor wheel brakes locked & outriggers/stabilizers deployed (if mobile scaffold)." }
+        ]
+      },
+      {
+        title: "D. Working Platform & Decking",
+        items: [
+          { id: 13, text: "Working platform fully boarded (min. 600mm width) with zero gaps exceeding 25mm." },
+          { id: 14, text: "Steel battens / planks properly supported, secured against uplift/slip, and free from damage." },
+          { id: 15, text: "Board overhang within safe limit (min. 50mm, max. 150mm or 4x board thickness)." },
+          { id: 16, text: "Platform clear of debris, loose tools, trip hazards & load strictly within Safe Working Load (SWL)." }
+        ]
+      },
+      {
+        title: "E. Edge Protection & Fall Prevention",
+        items: [
+          { id: 17, text: "Top guardrails installed on all open sides and ends at 950mm to 1150mm height above platform." },
+          { id: 18, text: "Mid-rails (or brickguards/mesh) installed so no unprotected vertical gap exceeds 470mm." },
+          { id: 19, text: "Toe-boards fitted along all open edges (min. 150mm height) to prevent falling tools/materials." }
+        ]
+      },
+      {
+        title: "F. Safe Access, Surroundings & Scafftag",
+        items: [
+          { id: 20, text: "Safe ladder or stair access provided; ladder secured at top, 4:1 angle, extending min. 1.0m above landing." },
+          { id: 21, text: "Self-closing safety gate / bar installed at access opening; safe entry without climbing braces." },
+          { id: 22, text: "Safe clearance maintained from overhead live powerlines (min. 4m), hot lines, cranes & vehicle traffic." },
+          { id: 23, text: "Overhead protection / debris net / area barricading provided below work zone where required." },
+          { id: 24, text: "Scafftag holder fixed at access point with clear status, Inspector details & next inspection due date." }
+        ]
+      }
+    ];
+
+    // State
+    const checklistState = {}; // { id: { status: 'PASS'|'FAIL'|'NA'|'', remark: '' } }
+    let attachedPhotos = [];   // [{ dataUrl, width, height, timestamp, name }]
+    let currentTag = 'GREEN';
+    let manualTagOverride = false;
+    let hasSigned = false;
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      initDates();
+      loadSavedProfile();
+      renderChecklist();
+      initSignaturePad();
+      updateKPIs();
+
+      // Auto-update +7 days whenever inspection date changes
+      document.getElementById('inspDate').addEventListener('change', updateNextDueDate);
+
+      // Persist basic inspector/company profile for convenience
+      ['companyName', 'siteName', 'inspectorName', 'inspectorCert'].forEach(id => {
+        document.getElementById(id).addEventListener('change', saveProfile);
+      });
+    });
+
+    function initDates() {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      const hh = String(now.getHours()).padStart(2, '0');
+      const min = String(now.getMinutes()).padStart(2, '0');
+
+      document.getElementById('inspDate').value = `${yyyy}-${mm}-${dd}`;
+      document.getElementById('inspTime').value = `${hh}:${min}`;
+      updateNextDueDate();
+    }
+
+    function updateNextDueDate() {
+      const val = document.getElementById('inspDate').value;
+      if (!val) return;
+      const d = new Date(val + 'T00:00:00');
+      d.setDate(d.getDate() + 7);
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      document.getElementById('nextDueDate').value = `${yyyy}-${mm}-${dd}`;
+    }
+
+    function loadSavedProfile() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('scaff_insp_profile_v1') || '{}');
+        if (saved.companyName) document.getElementById('companyName').value = saved.companyName;
+        if (saved.siteName) document.getElementById('siteName').value = saved.siteName;
+        if (saved.inspectorName) document.getElementById('inspectorName').value = saved.inspectorName;
+        if (saved.inspectorCert) document.getElementById('inspectorCert').value = saved.inspectorCert;
+      } catch (e) {}
+    }
+
+    function saveProfile() {
+      try {
+        const data = {
+          companyName: document.getElementById('companyName').value.trim(),
+          siteName: document.getElementById('siteName').value.trim(),
+          inspectorName: document.getElementById('inspectorName').value.trim(),
+          inspectorCert: document.getElementById('inspectorCert').value.trim()
+        };
+        localStorage.setItem('scaff_insp_profile_v1', JSON.stringify(data));
+      } catch (e) {}
+    }
+
+    function calcVol() {
+      const l = parseFloat(document.getElementById('dimL').value) || 0;
+      const w = parseFloat(document.getElementById('dimW').value) || 0;
+      const h = parseFloat(document.getElementById('dimH').value) || 0;
+      const vol = l * w * h;
+      document.getElementById('dimVol').value = vol.toFixed(2);
+    }
+
+    // =========================================================================
+    // RENDER & MANAGE CHECKLIST
+    // =========================================================================
+    function renderChecklist() {
+      const container = document.getElementById('checklistContainer');
+      container.innerHTML = '';
+
+      CHECKLIST_SECTIONS.forEach((sec, secIdx) => {
+        const secDiv = document.createElement('div');
+        secDiv.className = 'chk-section';
+
+        let itemsHtml = '';
+        sec.items.forEach(item => {
+          if (!checklistState[item.id]) {
+            checklistState[item.id] = { status: '', remark: '' };
+          }
+          itemsHtml += `
+            <div class="chk-item" id="itemWrap_${item.id}">
+              <div class="chk-row">
+                <div class="chk-text">
+                  <span class="chk-num">${item.id}.</span>${item.text}
+                </div>
+                <div class="chk-btns">
+                  <button type="button" class="chk-btn pass" id="btnPass_${item.id}" onclick="setItemStatus(${item.id}, 'PASS')" title="Pass / OK">✓</button>
+                  <button type="button" class="chk-btn fail" id="btnFail_${item.id}" onclick="setItemStatus(${item.id}, 'FAIL')" title="Fail / Defect">✕</button>
+                  <button type="button" class="chk-btn na"   id="btnNA_${item.id}"   onclick="setItemStatus(${item.id}, 'NA')"   title="Not Applicable">N/A</button>
+                </div>
+              </div>
+              <input type="text" class="chk-remark" id="rem_${item.id}" placeholder="Optional remark / defect detail..." oninput="setItemRemark(${item.id}, this.value)" />
+            </div>
+          `;
+        });
+
+        secDiv.innerHTML = `
+          <div class="chk-sec-head">
+            <span>${sec.title}</span>
+            <button type="button" class="btn-mini" onclick="markSectionPass(${secIdx})">✓ All Pass</button>
+          </div>
+          ${itemsHtml}
+        `;
+        container.appendChild(secDiv);
+      });
+    }
+
+    function setItemStatus(id, status) {
+      checklistState[id].status = (checklistState[id].status === status) ? '' : status;
+      syncItemUI(id);
+      updateKPIs();
+    }
+
+    function setItemRemark(id, val) {
+      checklistState[id].remark = val;
+    }
+
+    function syncItemUI(id) {
+      const st = checklistState[id].status;
+      const wrap = document.getElementById(`itemWrap_${id}`);
+      const bPass = document.getElementById(`btnPass_${id}`);
+      const bFail = document.getElementById(`btnFail_${id}`);
+      const bNA   = document.getElementById(`btnNA_${id}`);
+
+      wrap.classList.remove('state-pass', 'state-fail');
+      bPass.classList.toggle('active', st === 'PASS');
+      bFail.classList.toggle('active', st === 'FAIL');
+      bNA.classList.toggle('active', st === 'NA');
+
+      if (st === 'PASS') wrap.classList.add('state-pass');
+      if (st === 'FAIL') wrap.classList.add('state-fail');
+    }
+
+    function markSectionPass(secIdx) {
+      CHECKLIST_SECTIONS[secIdx].items.forEach(item => {
+        checklistState[item.id].status = 'PASS';
+        syncItemUI(item.id);
+      });
+      updateKPIs();
+    }
+
+    function markAllGlobal(status) {
+      manualTagOverride = false;
+      CHECKLIST_SECTIONS.forEach(sec => {
+        sec.items.forEach(item => {
+          checklistState[item.id].status = status;
+          syncItemUI(item.id);
+        });
+      });
+      updateKPIs();
+    }
+
+    function updateKPIs() {
+      let total = 0, pass = 0, fail = 0, na = 0;
+      Object.values(checklistState).forEach(entry => {
+        total++;
+        if (entry.status === 'PASS') pass++;
+        else if (entry.status === 'FAIL') fail++;
+        else if (entry.status === 'NA') na++;
+      });
+
+      const applicable = pass + fail;
+      const score = applicable > 0 ? Math.round((pass / applicable) * 100) : 0;
+
+      document.getElementById('kpiTotal').textContent = total;
+      document.getElementById('kpiPass').textContent = pass;
+      document.getElementById('kpiFail').textContent = fail;
+      document.getElementById('kpiNA').textContent = na;
+      document.getElementById('kpiScore').textContent = `${score}%`;
+
+      // Auto-select Tag unless user manually overrode it
+      if (!manualTagOverride) {
+        if (fail > 0) setTag('RED', false);
+        else setTag('GREEN', false);
+      }
+    }
+
+    function setTag(tag, isManual) {
+      currentTag = tag;
+      if (isManual) manualTagOverride = true;
+
+      ['GREEN', 'YELLOW', 'RED'].forEach(t => {
+        document.getElementById(`tagBtn${t}`).classList.toggle('selected', t === tag);
+      });
+
+      const pill = document.getElementById('liveTagPill');
+      pill.className = 'live-pill ' + tag.toLowerCase();
+      if (tag === 'GREEN') pill.textContent = 'GREEN TAG — SAFE FOR USE';
+      if (tag === 'YELLOW') pill.textContent = 'YELLOW TAG — HARNESS / CAUTION';
+      if (tag === 'RED') pill.textContent = 'RED TAG — UNSAFE / DO NOT USE';
+    }
+
+    // =========================================================================
+    // PHOTO CAMERA / UPLOAD + CLIENT-SIDE COMPRESSION
+    // =========================================================================
+    function handlePhotoFiles(fileList) {
+      if (!fileList || fileList.length === 0) return;
+
+      const remainingSlots = 2 - attachedPhotos.length;
+      if (remainingSlots <= 0) {
+        alert('Maximum 2 photos allowed. Remove an existing photo first to attach a new one.');
+        resetFileInputs();
+        return;
+      }
+
+      const filesToProcess = Array.from(fileList).slice(0, remainingSlots);
+      filesToProcess.forEach(file => {
+        if (!file.type.startsWith('image/')) return;
+        compressImageFile(file, 1200, 0.82, (result) => {
+          attachedPhotos.push({
+            dataUrl: result.dataUrl,
+            width: result.width,
+            height: result.height,
+            timestamp: new Date().toLocaleString('en-GB', { hour12: false }),
+            name: file.name || 'Scaffold Photo'
+          });
+          renderPhotoPreviews();
+        });
+      });
+      resetFileInputs();
+    }
+
+    function resetFileInputs() {
+      document.getElementById('cameraInput').value = '';
+      document.getElementById('galleryInput').value = '';
+    }
+
+    function compressImageFile(file, maxDim, quality, callback) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w >= h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL('image/jpeg', quality);
+          callback({ dataUrl, width: w, height: h });
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderPhotoPreviews() {
+      const grid = document.getElementById('photoPreviewGrid');
+      document.getElementById('photoCounter').textContent = `${attachedPhotos.length} / 2 Attached`;
+      grid.innerHTML = '';
+
+      attachedPhotos.forEach((p, idx) => {
+        const box = document.createElement('div');
+        box.className = 'photo-box';
+        box.innerHTML = `
+          <img src="${p.dataUrl}" alt="Scaffold Photo ${idx + 1}" />
+          <div class="photo-meta">
+            <span>Photo ${idx + 1} • ${p.timestamp}</span>
+            <button type="button" class="btn-del-photo" onclick="removePhoto(${idx})">Remove</button>
+          </div>
+        `;
+        grid.appendChild(box);
+      });
+    }
+
+    function removePhoto(idx) {
+      attachedPhotos.splice(idx, 1);
+      renderPhotoPreviews();
+    }
+
+    // =========================================================================
+    // SIGNATURE PAD
+    // =========================================================================
+    let sigCanvas, sigCtx, drawing = false;
+
+    function initSignaturePad() {
+      sigCanvas = document.getElementById('sigCanvas');
+      sigCtx = sigCanvas.getContext('2d');
+      resizeSigCanvas();
+      window.addEventListener('resize', resizeSigCanvas);
+
+      const startDraw = (e) => {
+        drawing = true;
+        hasSigned = true;
+        const pos = getSigPos(e);
+        sigCtx.beginPath();
+        sigCtx.moveTo(pos.x, pos.y);
+      };
+      const moveDraw = (e) => {
+        if (!drawing) return;
+        e.preventDefault();
+        const pos = getSigPos(e);
+        sigCtx.lineTo(pos.x, pos.y);
+        sigCtx.strokeStyle = '#0f172a';
+        sigCtx.lineWidth = 2.2;
+        sigCtx.lineCap = 'round';
+        sigCtx.stroke();
+      };
+      const endDraw = () => { drawing = false; };
+
+      sigCanvas.addEventListener('mousedown', startDraw);
+      sigCanvas.addEventListener('mousemove', moveDraw);
+      window.addEventListener('mouseup', endDraw);
+
+      sigCanvas.addEventListener('touchstart', startDraw, { passive: false });
+      sigCanvas.addEventListener('touchmove', moveDraw, { passive: false });
+      sigCanvas.addEventListener('touchend', endDraw);
+    }
+
+    function resizeSigCanvas() {
+      const rect = sigCanvas.getBoundingClientRect();
+      if (rect.width === 0) return;
+      sigCanvas.width = rect.width;
+      sigCanvas.height = 120;
+    }
+
+    function getSigPos(e) {
+      const rect = sigCanvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: clientX - rect.left, y: clientY - rect.top };
+    }
+
+    function clearSignature() {
+      sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
+      hasSigned = false;
+    }
+
+    // =========================================================================
+    // SUBMIT & AUTOMATIC VECTOR PDF GENERATION (WITH EMBEDDED PHOTOS)
+    // =========================================================================
+    function submitAndGeneratePDF() {
+      saveProfile();
+
+      // Gentle check if no checklist items marked
+      const markedCount = Object.values(checklistState).filter(x => x.status !== '').length;
+      if (markedCount === 0) {
+        if (!confirm('You have not marked any checklist items yet. Generate PDF anyway?')) return;
+      }
+
+      // Gentle check if no photo attached
+      if (attachedPhotos.length === 0) {
+        if (!confirm('No scaffold photo is attached. Do you want to download the PDF without a photo?')) {
+          document.getElementById('photoCounter').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+      }
+
+      generatePDF();
+
+      const tagNo = document.getElementById('tagNo').value.trim() || 'UNSPECIFIED';
+      const dateVal = document.getElementById('inspDate').value || '';
+      document.getElementById('modalSummaryText').textContent =
+        `Tag: ${tagNo} | Status: ${currentTag} TAG | Date: ${dateVal} | Photos: ${attachedPhotos.length}`;
+      document.getElementById('successModal').classList.add('open');
+    }
+
+    function generatePDF() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+      const pageW = doc.internal.pageSize.getWidth();
+      const pageH = doc.internal.pageSize.getHeight();
+      const margin = 12;
+      const contentW = pageW - margin * 2;
+
+      // Gather Form Data
+      const val = (id, fallback = '-') => (document.getElementById(id).value || '').trim() || fallback;
+      const company   = val('companyName', 'SCAFFOLDING INSPECTION REPORT');
+      const site      = val('siteName', 'Industrial Plant Site');
+      const inspDate  = val('inspDate');
+      const inspTime  = val('inspTime');
+      const nextDue   = val('nextDueDate');
+      const shift     = val('shift');
+      const inspType  = val('inspType');
+      const tagNo     = val('tagNo', 'N/A');
+      const area      = val('area');
+      const dept      = val('department');
+      const loc       = val('location');
+      const scaffType = val('scaffType');
+      const dutyClass = val('dutyClass');
+      const elevation = val('elevation');
+      const ptwNo     = val('ptwNo');
+      const dimL      = val('dimL', '0');
+      const dimW      = val('dimW', '0');
+      const dimH      = val('dimH', '0');
+      const dimVol    = val('dimVol', '0.00');
+      const inspName  = val('inspectorName');
+      const inspCert  = val('inspectorCert');
+      const supName   = val('supervisorName');
+      const clientEng = val('clientEng');
+      const remarks   = val('overallRemarks', 'None');
+
+      // KPI Counts
+      let pass = 0, fail = 0, na = 0, pending = 0;
+      Object.values(checklistState).forEach(entry => {
+        if (entry.status === 'PASS') pass++;
+        else if (entry.status === 'FAIL') fail++;
+        else if (entry.status === 'NA') na++;
+        else pending++;
+      });
+      const applicable = pass + fail;
+      const score = applicable > 0 ? Math.round((pass / applicable) * 100) : 0;
+
+      // Tag Colors
+      const tagColors = {
+        GREEN:  { bg: [22, 163, 74],  label: 'GREEN TAG - SAFE' },
+        YELLOW: { bg: [217, 119, 6],  label: 'YELLOW TAG - CAUTION' },
+        RED:    { bg: [220, 38, 38],  label: 'RED TAG - UNSAFE' }
+      };
+      const tCol = tagColors[currentTag] || tagColors.GREEN;
+
+      // ---- TOP HEADER BANNER ----
+      doc.setFillColor(15, 76, 129);
+      doc.rect(margin, 10, contentW, 18, 'F');
+
+      doc.setTextColor(255, 255, 255);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(13);
+      doc.text('SCAFFOLDING INSPECTION CHECKLIST REPORT', margin + 4, 17.5);
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8.5);
+      doc.text(`${company}  |  Site: ${site}`, margin + 4, 24);
+
+      // Status Badge inside Header
+      doc.setFillColor(...tCol.bg);
+      doc.roundedRect(pageW - margin - 52, 13, 48, 12, 2, 2, 'F');
+      doc.setTextColor(255, 255, 255);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8.5);
+      doc.text(tCol.label, pageW - margin - 28, 20.3, { align: 'center' });
+
+      // ---- DETAILS METADATA TABLE ----
+      doc.autoTable({
+        startY: 31,
+        margin: { left: margin, right: margin },
+        theme: 'grid',
+        styles: { fontSize: 7.8, cellPadding: 2.2, textColor: [15, 23, 42], lineColor: [203, 213, 225], lineWidth: 0.2 },
+        columnStyles: {
+          0: { fontStyle: 'bold', fillColor: [241, 245, 249], cellWidth: 28 },
+          1: { cellWidth: 65 },
+          2: { fontStyle: 'bold', fillColor: [241, 245, 249], cellWidth: 30 },
+          3: { cellWidth: 63 }
+        },
+        body: [
+          ['Date / Time', `${inspDate}  (${inspTime} hrs) | Shift: ${shift}`, 'Scaffold Tag No.', tagNo],
+          ['Inspection Type', inspType, 'Next Due Date', nextDue],
+          ['Area / Dept', `${area}  /  ${dept}`, 'Work Location', loc],
+          ['Scaffold Type', scaffType, 'Duty / SWL Class', dutyClass],
+          ['Dimensions', `L:${dimL}m x W:${dimW}m x H:${dimH}m (Vol: ${dimVol} m3)`, 'Elevation / PTW', `${elevation}  |  PTW: ${ptwNo}`],
+          ['Inspector', `${inspName} (Cert/ID: ${inspCert})`, 'Sup. / Client Eng.', `${supName}  /  ${clientEng}`]
+        ]
+      });
+
+      // ---- SUMMARY KPI STRIP ----
+      let y = doc.lastAutoTable.finalY + 3;
+      doc.setFillColor(248, 250, 252);
+      doc.setDrawColor(203, 213, 225);
+      doc.rect(margin, y, contentW, 8, 'FD');
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8);
+      doc.setTextColor(15, 23, 42);
+      doc.text(`TOTAL ITEMS: 24`, margin + 4, y + 5.3);
+      doc.setTextColor(22, 101, 52);
+      doc.text(`PASS: ${pass}`, margin + 42, y + 5.3);
+      doc.setTextColor(153, 27, 27);
+      doc.text(`FAIL: ${fail}`, margin + 72, y + 5.3);
+      doc.setTextColor(71, 85, 105);
+      doc.text(`N/A: ${na}  |  UNMARKED: ${pending}`, margin + 100, y + 5.3);
+      doc.setTextColor(15, 76, 129);
+      doc.text(`COMPLIANCE: ${score}%`, pageW - margin - 4, y + 5.3, { align: 'right' });
+
+      // ---- 24-POINT CHECKLIST TABLE ----
+      const rows = [];
+      CHECKLIST_SECTIONS.forEach(sec => {
+        rows.push([{
+          content: sec.title,
+          colSpan: 4,
+          styles: { fillColor: [226, 232, 240], textColor: [15, 23, 42], fontStyle: 'bold', fontSize: 8 }
+        }]);
+        sec.items.forEach(item => {
+          const st = checklistState[item.id].status;
+          const rem = checklistState[item.id].remark || '';
+          const statusLabel = st === 'PASS' ? 'PASS (OK)' : st === 'FAIL' ? 'FAIL (X)' : st === 'NA' ? 'N/A' : '-';
+          rows.push([String(item.id), item.text, statusLabel, rem]);
+        });
+      });
+
+      doc.autoTable({
+        startY: y + 10,
+        margin: { left: margin, right: margin },
+        theme: 'grid',
+        head: [['#', 'Scaffolding Inspection Criteria', 'Status', 'Remarks / Action']],
+        body: rows,
+        headStyles: { fillColor: [15, 76, 129], textColor: [255, 255, 255], fontStyle: 'bold', fontSize: 8 },
+        styles: { fontSize: 7.4, cellPadding: 1.8, textColor: [30, 41, 59], lineColor: [203, 213, 225], lineWidth: 0.2, valign: 'middle' },
+        columnStyles: {
+          0: { cellWidth: 8, halign: 'center', fontStyle: 'bold' },
+          1: { cellWidth: 112 },
+          2: { cellWidth: 22, halign: 'center', fontStyle: 'bold' },
+          3: { cellWidth: 44 }
+        },
+        didParseCell: function (data) {
+          if (data.section === 'body' && data.column.index === 2) {
+            const txt = data.cell.raw;
+            if (txt === 'PASS (OK)') {
+              data.cell.styles.fillColor = [220, 252, 231];
+              data.cell.styles.textColor = [22, 101, 52];
+            } else if (txt === 'FAIL (X)') {
+              data.cell.styles.fillColor = [254, 226, 226];
+              data.cell.styles.textColor = [153, 27, 27];
+            } else if (txt === 'N/A') {
+              data.cell.styles.fillColor = [241, 245, 249];
+              data.cell.styles.textColor = [71, 85, 105];
+            }
+          }
+        }
+      });
+
+      // ---- OVERALL REMARKS ----
+      y = doc.lastAutoTable.finalY + 5;
+      if (y > pageH - 45) { doc.addPage(); y = 14; }
+
+      doc.setFillColor(248, 250, 252);
+      doc.setDrawColor(203, 213, 225);
+      const remLines = doc.splitTextToSize(`Overall Observations / Corrective Action: ${remarks}`, contentW - 6);
+      const remHeight = Math.max(12, remLines.length * 4.2 + 5);
+      doc.rect(margin, y, contentW, remHeight, 'FD');
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8);
+      doc.setTextColor(15, 23, 42);
+      doc.text(remLines, margin + 3, y + 5.2);
+      y += remHeight + 6;
+
+      // ---- ATTACHED SCAFFOLD PHOTO(S) ----
+      if (attachedPhotos.length > 0) {
+        const neededHeight = 82;
+        if (y + neededHeight > pageH - 38) {
+          doc.addPage();
+          y = 14;
+        }
+
+        doc.setFillColor(15, 76, 129);
+        doc.rect(margin, y, contentW, 7, 'F');
+        doc.setTextColor(255, 255, 255);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(8.5);
+        doc.text('SCAFFOLD SITE PHOTOGRAPH EVIDENCE', margin + 3, y + 4.8);
+        y += 9;
+
+        const count = attachedPhotos.length;
+        const boxW = count === 1 ? contentW : (contentW - 6) / 2;
+        const maxImgH = count === 1 ? 82 : 68;
+
+        attachedPhotos.forEach((p, idx) => {
+          const boxX = margin + (idx * (boxW + 6));
+          doc.setDrawColor(203, 213, 225);
+          doc.setFillColor(255, 255, 255);
+          doc.rect(boxX, y, boxW, maxImgH + 9, 'FD');
+
+          // Preserve aspect ratio cleanly inside box
+          const pad = 2;
+          const availW = boxW - pad * 2;
+          const availH = maxImgH - pad * 2;
+          const ratio = Math.min(availW / p.width, availH / p.height);
+          const drawW = p.width * ratio;
+          const drawH = p.height * ratio;
+          const imgX = boxX + (boxW - drawW) / 2;
+          const imgY = y + pad + (availH - drawH) / 2;
+
+          doc.addImage(p.dataUrl, 'JPEG', imgX, imgY, drawW, drawH);
+
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(7.2);
+          doc.setTextColor(71, 85, 105);
+          doc.text(`Photo ${idx + 1} | Tag: ${tagNo} | Captured: ${p.timestamp}`, boxX + 2.5, y + maxImgH + 5.8);
+        });
+
+        y += maxImgH + 14;
+      }
+
+      // ---- SIGN-OFF BLOCKS ----
+      if (y > pageH - 34) {
+        doc.addPage();
+        y = 16;
+      }
+
+      const sigBoxW = (contentW - 8) / 2;
+      const sigBoxH = 26;
+
+      // Left: Scaffolding Inspector
+      doc.setDrawColor(148, 163, 184);
+      doc.rect(margin, y, sigBoxW, sigBoxH);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8);
+      doc.setTextColor(15, 76, 129);
+      doc.text('Inspected By (Scaffolding Inspector)', margin + 3, y + 5);
+
+      if (hasSigned) {
+        try {
+          const sigImg = sigCanvas.toDataURL('image/png');
+          doc.addImage(sigImg, 'PNG', margin + 12, y + 6, 42, 12);
+        } catch (e) {}
+      }
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(7.6);
+      doc.setTextColor(30, 41, 59);
+      doc.text(`Name: ${inspName}  |  Cert/ID: ${inspCert}`, margin + 3, y + 20.5);
+      doc.text(`Date: ${inspDate}   Sign: ____________________`, margin + 3, y + 24.5);
+
+      // Right: Client / HSE Engineer
+      const rightX = margin + sigBoxW + 8;
+      doc.rect(rightX, y, sigBoxW, sigBoxH);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8);
+      doc.setTextColor(15, 76, 129);
+      doc.text('Verified By (Client / HSE Engineer)', rightX + 3, y + 5);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(7.6);
+      doc.setTextColor(30, 41, 59);
+      doc.text(`Name: ${clientEng}`, rightX + 3, y + 20.5);
+      doc.text(`Date: __________   Sign: ____________________`, rightX + 3, y + 24.5);
+
+      // Page Footer Numbers
+      const totalPages = doc.internal.getNumberOfPages();
+      for (let i = 1; i <= totalPages; i++) {
+        doc.setPage(i);
+        doc.setFontSize(7);
+        doc.setTextColor(148, 163, 184);
+        doc.text(`Generated by Scaffolding Inspection App | Tag: ${tagNo} | Page ${i} of ${totalPages}`, pageW / 2, pageH - 5, { align: 'center' });
+      }
+
+      // Auto-Download PDF
+      const safeTag = tagNo.replace(/[^a-zA-Z0-9_-]/g, '_');
+      const fileName = `Scaffold_Inspection_${safeTag}_${inspDate || 'Report'}.pdf`;
+      doc.save(fileName);
+    }
+
+    // =========================================================================
+    // WHATSAPP SUMMARY & RESET HELPERS
+    // =========================================================================
+    function shareWhatsApp() {
+      const val = (id, fb = '-') => (document.getElementById(id).value || '').trim() || fb;
+      const failedItems = [];
+      CHECKLIST_SECTIONS.forEach(sec => {
+        sec.items.forEach(item => {
+          if (checklistState[item.id].status === 'FAIL') {
+            const rem = checklistState[item.id].remark ? ` (${checklistState[item.id].remark})` : '';
+            failedItems.push(`- #${item.id}: ${item.text}${rem}`);
+          }
+        });
+      });
+
+      const msg =
+        `*SCAFFOLDING INSPECTION REPORT*\n` +
+        `Date: ${val('inspDate')} (${val('inspTime')} hrs)\n` +
+        `Site: ${val('siteName')}\n` +
+        `Tag No: *${val('tagNo')}*\n` +
+        `Area/Location: ${val('area')} - ${val('location')}\n` +
+        `Type: ${val('scaffType')} (${val('dutyClass')})\n` +
+        `Status: *${currentTag} TAG*\n` +
+        `Result: Pass ${document.getElementById('kpiPass').textContent} | Fail ${document.getElementById('kpiFail').textContent} | N/A ${document.getElementById('kpiNA').textContent} (${document.getElementById('kpiScore').textContent})\n` +
+        `Next Due: ${val('nextDueDate')}\n` +
+        `Inspector: ${val('inspectorName')}\n` +
+        (failedItems.length ? `\n*Failed Points:*\n${failedItems.join('\n')}\n` : '') +
+        (val('overallRemarks', '') ? `\nRemarks: ${val('overallRemarks')}` : '');
+
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function closeModal() {
+      document.getElementById('successModal').classList.remove('open');
+    }
+
+    function resetFormPrompt() {
+      if (!confirm('Reset current inspection checklist and photos for a new scaffold? (Company & Inspector details will stay saved)')) return;
+      ['tagNo', 'area', 'location', 'ptwNo', 'dimL', 'dimW', 'dimH', 'supervisorName', 'clientEng', 'overallRemarks'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      document.getElementById('dimVol').value = '0.00';
+      attachedPhotos = [];
+      renderPhotoPreviews();
+      clearSignature();
+      markAllGlobal('');
+      initDates();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
