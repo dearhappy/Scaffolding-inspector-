@@ -27,8 +27,6 @@
       --yellow: #d97706;
       --yellow-bg: #fef3c7;
       --yellow-text: #92400e;
-      --na-bg: #e2e8f0;
-      --na-text: #334155;
       --radius: 10px;
     }
 
@@ -591,11 +589,11 @@
       <div class="grid">
         <div class="field full-sm">
           <label>Company / Contractor Name</label>
-          <input type="text" id="companyName" placeholder="e.g., SGB BrandSafway Pvt Ltd" />
+          <input type="text" id="companyName" autocomplete="off" placeholder="Enter Company / Contractor Name" />
         </div>
         <div class="field full-sm">
           <label>Project / Plant Site Name</label>
-          <input type="text" id="siteName" placeholder="e.g., Main Industrial Plant" />
+          <input type="text" id="siteName" autocomplete="off" placeholder="Enter Project / Plant Site Name" />
         </div>
         <div class="field">
           <label>Inspection Date</label>
@@ -630,11 +628,11 @@
         </div>
         <div class="field">
           <label>Scaffold Tag No.</label>
-          <input type="text" id="tagNo" placeholder="e.g., SCF-104" />
+          <input type="text" id="tagNo" autocomplete="off" placeholder="Enter Tag No." />
         </div>
         <div class="field">
           <label>Area / Zone</label>
-          <input type="text" id="area" placeholder="e.g., Pipe Rack A / Zone 1" />
+          <input type="text" id="area" autocomplete="off" placeholder="Enter Area / Zone" />
         </div>
         <div class="field">
           <label>Department</label>
@@ -651,14 +649,14 @@
         </div>
         <div class="field full-sm">
           <label>Exact Work Location / Column / Equipment</label>
-          <input type="text" id="location" placeholder="e.g., Column C-12, North Side" />
+          <input type="text" id="location" autocomplete="off" placeholder="Enter Exact Work Location" />
         </div>
         <div class="field">
           <label>Scaffold Type</label>
           <select id="scaffType">
             <option value="Cuplock System">Cuplock System</option>
             <option value="Ringlock System">Ringlock System</option>
-            <option value="Tube & Coupler">Tube &amp; Coupler</option>
+            <option value="Tube &amp; Coupler">Tube &amp; Coupler</option>
             <option value="Independent Tied">Independent Tied</option>
             <option value="Mobile Tower">Mobile Tower</option>
             <option value="Birdcage">Birdcage</option>
@@ -670,9 +668,9 @@
         <div class="field">
           <label>Duty Class / SWL</label>
           <select id="dutyClass">
-            <option value="Light Duty (150 kg/m²)">Light Duty (150 kg/m²)</option>
-            <option value="Medium Duty (200 kg/m²)" selected>Medium Duty (200 kg/m²)</option>
-            <option value="Heavy Duty (250–300 kg/m²)">Heavy Duty (250–300 kg/m²)</option>
+            <option value="Light Duty (150 kg/m2)">Light Duty (150 kg/m2)</option>
+            <option value="Medium Duty (200 kg/m2)" selected>Medium Duty (200 kg/m2)</option>
+            <option value="Heavy Duty (250-300 kg/m2)">Heavy Duty (250-300 kg/m2)</option>
             <option value="Special Duty (Engineered)">Special Duty (Engineered)</option>
           </select>
         </div>
@@ -687,7 +685,7 @@
         </div>
         <div class="field">
           <label>Permit No. (PTW)</label>
-          <input type="text" id="ptwNo" placeholder="Optional" />
+          <input type="text" id="ptwNo" autocomplete="off" placeholder="Optional" />
         </div>
       </div>
 
@@ -707,7 +705,7 @@
             <input type="number" step="0.1" id="dimH" placeholder="0" oninput="calcVol()" />
           </div>
           <div class="field">
-            <label>Volume (m³)</label>
+            <label>Volume (m3)</label>
             <input type="text" id="dimVol" readonly value="0.00" />
           </div>
         </div>
@@ -717,19 +715,19 @@
       <div class="grid" style="margin-top:12px; padding-top:12px; border-top:1px dashed var(--border);">
         <div class="field">
           <label>Inspector Name</label>
-          <input type="text" id="inspectorName" placeholder="Scaffolding Inspector Name" />
+          <input type="text" id="inspectorName" autocomplete="off" placeholder="Enter Inspector Name" />
         </div>
         <div class="field">
           <label>Inspector Cert / ID No.</label>
-          <input type="text" id="inspectorCert" placeholder="e.g., CISRS / ID No." />
+          <input type="text" id="inspectorCert" autocomplete="off" placeholder="Enter Cert / ID No." />
         </div>
         <div class="field">
           <label>Erected By (Supervisor)</label>
-          <input type="text" id="supervisorName" placeholder="Supervisor Name" />
+          <input type="text" id="supervisorName" autocomplete="off" placeholder="Enter Supervisor Name" />
         </div>
         <div class="field">
           <label>Client / Area Engineer</label>
-          <input type="text" id="clientEng" placeholder="Client Safety / Area Eng." />
+          <input type="text" id="clientEng" autocomplete="off" placeholder="Enter Client / Area Eng." />
         </div>
       </div>
     </section>
@@ -861,7 +859,7 @@
 
   <script>
     // =========================================================================
-    // 24-POINT INDUSTRIAL SCAFFOLDING INSPECTION CHECKLIST (CISRS / OSHA / IS 3696)
+    // 24-POINT INDUSTRIAL SCAFFOLDING INSPECTION CHECKLIST
     // =========================================================================
     const CHECKLIST_SECTIONS = [
       {
@@ -921,8 +919,8 @@
     ];
 
     // State
-    const checklistState = {}; // { id: { status: 'PASS'|'FAIL'|'NA'|'', remark: '' } }
-    let attachedPhotos = [];   // [{ dataUrl, width, height, timestamp, name }]
+    const checklistState = {};
+    let attachedPhotos = [];
     let currentTag = 'GREEN';
     let manualTagOverride = false;
     let hasSigned = false;
@@ -937,10 +935,8 @@
       initSignaturePad();
       updateKPIs();
 
-      // Auto-update +7 days whenever inspection date changes
       document.getElementById('inspDate').addEventListener('change', updateNextDueDate);
 
-      // Persist basic inspector/company profile for convenience
       ['companyName', 'siteName', 'inspectorName', 'inspectorCert'].forEach(id => {
         document.getElementById(id).addEventListener('change', saveProfile);
       });
@@ -996,8 +992,7 @@
       const l = parseFloat(document.getElementById('dimL').value) || 0;
       const w = parseFloat(document.getElementById('dimW').value) || 0;
       const h = parseFloat(document.getElementById('dimH').value) || 0;
-      const vol = l * w * h;
-      document.getElementById('dimVol').value = vol.toFixed(2);
+      document.getElementById('dimVol').value = (l * w * h).toFixed(2);
     }
 
     // =========================================================================
@@ -1107,7 +1102,6 @@
       document.getElementById('kpiNA').textContent = na;
       document.getElementById('kpiScore').textContent = `${score}%`;
 
-      // Auto-select Tag unless user manually overrode it
       if (!manualTagOverride) {
         if (fail > 0) setTag('RED', false);
         else setTag('GREEN', false);
@@ -1283,13 +1277,11 @@
     function submitAndGeneratePDF() {
       saveProfile();
 
-      // Gentle check if no checklist items marked
       const markedCount = Object.values(checklistState).filter(x => x.status !== '').length;
       if (markedCount === 0) {
         if (!confirm('You have not marked any checklist items yet. Generate PDF anyway?')) return;
       }
 
-      // Gentle check if no photo attached
       if (attachedPhotos.length === 0) {
         if (!confirm('No scaffold photo is attached. Do you want to download the PDF without a photo?')) {
           document.getElementById('photoCounter').scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1315,10 +1307,9 @@
       const margin = 12;
       const contentW = pageW - margin * 2;
 
-      // Gather Form Data
       const val = (id, fallback = '-') => (document.getElementById(id).value || '').trim() || fallback;
-      const company   = val('companyName', 'SCAFFOLDING INSPECTION REPORT');
-      const site      = val('siteName', 'Industrial Plant Site');
+      const company   = val('companyName', '');
+      const site      = val('siteName', '');
       const inspDate  = val('inspDate');
       const inspTime  = val('inspTime');
       const nextDue   = val('nextDueDate');
@@ -1342,7 +1333,6 @@
       const clientEng = val('clientEng');
       const remarks   = val('overallRemarks', 'None');
 
-      // KPI Counts
       let pass = 0, fail = 0, na = 0, pending = 0;
       Object.values(checklistState).forEach(entry => {
         if (entry.status === 'PASS') pass++;
@@ -1353,7 +1343,6 @@
       const applicable = pass + fail;
       const score = applicable > 0 ? Math.round((pass / applicable) * 100) : 0;
 
-      // Tag Colors
       const tagColors = {
         GREEN:  { bg: [22, 163, 74],  label: 'GREEN TAG - SAFE' },
         YELLOW: { bg: [217, 119, 6],  label: 'YELLOW TAG - CAUTION' },
@@ -1370,9 +1359,14 @@
       doc.setFontSize(13);
       doc.text('SCAFFOLDING INSPECTION CHECKLIST REPORT', margin + 4, 17.5);
 
+      const subParts = [];
+      if (company) subParts.push(company);
+      if (site) subParts.push(`Site: ${site}`);
+      const subText = subParts.length ? subParts.join('  |  ') : 'Daily Field Safety Inspection Record';
+
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(8.5);
-      doc.text(`${company}  |  Site: ${site}`, margin + 4, 24);
+      doc.text(subText, margin + 4, 24);
 
       // Status Badge inside Header
       doc.setFillColor(...tCol.bg);
@@ -1387,7 +1381,7 @@
         startY: 31,
         margin: { left: margin, right: margin },
         theme: 'grid',
-        styles: { fontSize: 7.8, cellPadding: 2.2, textColor: [15, 23, 42], lineColor: [203, 213, 225], lineWidth: 0.2 },
+        styles: { fontSize: 7.8, cellPadding: 2.2, textColor: [15, 23, 42], lineColor: [203, 213, 225], lineWidth: 0.2, overflow: 'linebreak' },
         columnStyles: {
           0: { fontStyle: 'bold', fillColor: [241, 245, 249], cellWidth: 28 },
           1: { cellWidth: 65 },
@@ -1511,7 +1505,6 @@
           doc.setFillColor(255, 255, 255);
           doc.rect(boxX, y, boxW, maxImgH + 9, 'FD');
 
-          // Preserve aspect ratio cleanly inside box
           const pad = 2;
           const availW = boxW - pad * 2;
           const availH = maxImgH - pad * 2;
@@ -1584,7 +1577,6 @@
         doc.text(`Generated by Scaffolding Inspection App | Tag: ${tagNo} | Page ${i} of ${totalPages}`, pageW / 2, pageH - 5, { align: 'center' });
       }
 
-      // Auto-Download PDF
       const safeTag = tagNo.replace(/[^a-zA-Z0-9_-]/g, '_');
       const fileName = `Scaffold_Inspection_${safeTag}_${inspDate || 'Report'}.pdf`;
       doc.save(fileName);
@@ -1641,4 +1633,4 @@
     }
   </script>
 </body>
-</html>
+        </html>
