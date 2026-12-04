@@ -1034,12 +1034,16 @@
           <input type="text" id="inspectorCert" autocomplete="off" placeholder="Enter Cert / ID No." />
         </div>
         <div class="field">
+          <label>Contractor Supervisor</label>
+          <input type="text" id="supervisorName" autocomplete="off" placeholder="Enter Contractor Supervisor Name" />
+        </div>
+        <div class="field">
           <label>Safety In-Charge</label>
           <input type="text" id="safetyIncharge" autocomplete="off" placeholder="Enter Safety In-Charge Name" />
         </div>
-        <div class="field">
-          <label>Supervisor / Erected By</label>
-          <input type="text" id="supervisorName" autocomplete="off" placeholder="Enter Supervisor Name" />
+        <div class="field full-sm">
+          <label>Engineer / HOD</label>
+          <input type="text" id="engineerHod" autocomplete="off" placeholder="Enter Engineer / HOD Name" />
         </div>
       </div>
     </section>
@@ -1210,7 +1214,8 @@
       defaultProjectName: '',         // Optional default project name
       lockLogo: false,                // Set true for paid customer so inspectors cannot change/remove the logo
       lockCompanyName: false,         // Set true for paid customer to lock the Company Name field
-      showPromoFooter: true,          // Set false for paid customer to hide "+91 80073 89008" sales footer
+      showPromoFooter: true,          // Web App bottom promo bar (set false for paid customer)
+      showPromoInPdf: false,          // Removed from PDF report footer (set true only if needed in PDF)
       contactPhoneDisplay: '+91 80073 89008',
       contactPhoneRaw: '918007389008'
     };
@@ -2289,6 +2294,7 @@
       const inspCert       = val('inspectorCert');
       const safetyIncharge = val('safetyIncharge');
       const supName        = val('supervisorName');
+      const engineerHod    = val('engineerHod');
       const inspResults    = val('inspectionResults', 'None');
       const addComments    = val('additionalComments', 'None');
 
@@ -2436,26 +2442,26 @@
       doc.setPage(2);
       const right2EndY = renderChecklistColumn(doc, CHECKLIST_SECTIONS.slice(9, 12), p2TableY, rightColLeft, marginX, 6.3, 0.78);
 
-      // ---- PAGE 2 BOTTOM ZONE (PHOTOS LEFT | COMMENTS & SIGNATURES RIGHT) ----
+      // ---- PAGE 2 BOTTOM ZONE (PHOTOS LEFT | COMMENTS + 4 SIGNATURES RIGHT) ----
       doc.setPage(2);
-      const bottomStartY = Math.min(Math.max(left2EndY, right2EndY) + 3, 140);
-      const bottomLimitY = pageH - 10;
-      const bottomH = Math.max(54, bottomLimitY - bottomStartY);
+      const bottomStartY = Math.min(Math.max(left2EndY, right2EndY) + 2.5, 138);
+      const bottomLimitY = pageH - 9.5;
+      const bottomH = Math.max(58, bottomLimitY - bottomStartY);
 
-      const photoPanelW = 143;
+      const photoPanelW = 132;
       const rightPanelX = marginX + photoPanelW + 4;
-      const rightPanelW = contentW - photoPanelW - 4;
+      const rightPanelW = contentW - photoPanelW - 4; // 145mm
 
       // LEFT PANEL: SCAFFOLD SITE PHOTOGRAPH EVIDENCE
       doc.setFillColor(15, 76, 129);
-      doc.rect(marginX, bottomStartY, photoPanelW, 5.8, 'F');
+      doc.rect(marginX, bottomStartY, photoPanelW, 5.2, 'F');
       doc.setTextColor(255, 255, 255);
       doc.setFont('helvetica', 'bold');
-      doc.setFontSize(7.5);
-      doc.text('SCAFFOLD SITE PHOTOGRAPH EVIDENCE', marginX + 2.5, bottomStartY + 4.0);
+      doc.setFontSize(7.3);
+      doc.text('SCAFFOLD SITE PHOTOGRAPH EVIDENCE', marginX + 2.5, bottomStartY + 3.6);
 
-      const photoBodyY = bottomStartY + 5.8;
-      const photoBodyH = bottomH - 5.8;
+      const photoBodyY = bottomStartY + 5.2;
+      const photoBodyH = bottomH - 5.2;
       doc.setDrawColor(203, 213, 225);
       doc.setFillColor(255, 255, 255);
       doc.rect(marginX, photoBodyY, photoPanelW, photoBodyH, 'FD');
@@ -2464,7 +2470,7 @@
         const count = attachedPhotos.length;
         const innerGap = 3;
         const slotW = count === 1 ? (photoPanelW - 4) : (photoPanelW - 4 - innerGap) / 2;
-        const captionH = 4.8;
+        const captionH = 4.6;
         const availH = photoBodyH - 4 - captionH;
 
         attachedPhotos.forEach((p, idx) => {
@@ -2480,9 +2486,9 @@
           doc.addImage(p.dataUrl, 'JPEG', imgX, imgY, drawW, drawH);
 
           doc.setFont('helvetica', 'normal');
-          doc.setFontSize(6.5);
+          doc.setFontSize(6.3);
           doc.setTextColor(71, 85, 105);
-          doc.text(`Photo ${idx + 1} | Tag: ${refNo} | ${p.timestamp}`, slotX + slotW / 2, photoBodyY + photoBodyH - 1.6, { align: 'center' });
+          doc.text(`Photo ${idx + 1} | Tag: ${refNo} | ${p.timestamp}`, slotX + slotW / 2, photoBodyY + photoBodyH - 1.5, { align: 'center' });
         });
       } else {
         doc.setFont('helvetica', 'italic');
@@ -2491,108 +2497,132 @@
         doc.text('No site photograph attached for this inspection.', marginX + photoPanelW / 2, photoBodyY + photoBodyH / 2, { align: 'center' });
       }
 
-      // RIGHT PANEL — TOP HALF: RESULTS & ADDITIONAL COMMENTS
-      const commentsH = Math.round(bottomH * 0.48);
-      const sigY = bottomStartY + commentsH + 2.5;
-      const sigH = bottomH - commentsH - 2.5;
+      // RIGHT PANEL — TOP: RESULTS & ADDITIONAL COMMENTS (Compact 18.5mm)
+      const commentsH = 18.5;
+      const sigGridY = bottomStartY + commentsH + 2.0;
+      const sigGridH = bottomH - commentsH - 2.0;
 
       doc.setFillColor(15, 76, 129);
-      doc.rect(rightPanelX, bottomStartY, rightPanelW, 5.8, 'F');
+      doc.rect(rightPanelX, bottomStartY, rightPanelW, 5.0, 'F');
       doc.setTextColor(255, 255, 255);
       doc.setFont('helvetica', 'bold');
-      doc.setFontSize(7.5);
-      doc.text('RESULTS, COMMENTS & CORRECTIVE ACTION', rightPanelX + 2.5, bottomStartY + 4.0);
+      doc.setFontSize(7.2);
+      doc.text('RESULTS, COMMENTS & CORRECTIVE ACTION', rightPanelX + 2.5, bottomStartY + 3.5);
 
       doc.setDrawColor(203, 213, 225);
       doc.setFillColor(248, 250, 252);
-      doc.rect(rightPanelX, bottomStartY + 5.8, rightPanelW, commentsH - 5.8, 'FD');
+      doc.rect(rightPanelX, bottomStartY + 5.0, rightPanelW, commentsH - 5.0, 'FD');
 
       doc.setTextColor(15, 23, 42);
       doc.setFont('helvetica', 'bold');
-      doc.setFontSize(6.9);
-      doc.text('Inspection Results:', rightPanelX + 2.2, bottomStartY + 9.8);
+      doc.setFontSize(6.6);
+      doc.text('Results:', rightPanelX + 2.0, bottomStartY + 8.3);
       doc.setFont('helvetica', 'normal');
-      const resLines = doc.splitTextToSize(inspResults, rightPanelW - 28).slice(0, 2);
-      doc.text(resLines, rightPanelX + 25.5, bottomStartY + 9.8);
+      const resLines = doc.splitTextToSize(inspResults, rightPanelW - 18).slice(0, 2);
+      doc.text(resLines, rightPanelX + 14.5, bottomStartY + 8.3);
 
-      const addY = bottomStartY + 10.2 + Math.max(1, resLines.length) * 3.4 + 1.2;
+      const addY = bottomStartY + 8.5 + Math.max(1, resLines.length) * 3.0 + 0.6;
       doc.setFont('helvetica', 'bold');
-      doc.text('Additional Notes:', rightPanelX + 2.2, addY);
+      doc.text('Notes:', rightPanelX + 2.0, addY);
       doc.setFont('helvetica', 'normal');
-      const addLines = doc.splitTextToSize(addComments, rightPanelW - 28).slice(0, 2);
-      doc.text(addLines, rightPanelX + 25.5, addY);
+      const addLines = doc.splitTextToSize(addComments, rightPanelW - 18).slice(0, 2);
+      doc.text(addLines, rightPanelX + 14.5, addY);
 
-      // RIGHT PANEL — BOTTOM HALF: DUAL SIGN-OFF BOXES
-      const sigGap = 3;
-      const sigBoxW = (rightPanelW - sigGap) / 2;
+      // RIGHT PANEL — BOTTOM: 4 SIGN-OFF BOXES IN CLEAN 2x2 GRID
+      const sigColGap = 2.5;
+      const sigRowGap = 2.0;
+      const sigBoxW = (rightPanelW - sigColGap) / 2;
+      const sigBoxH = (sigGridH - sigRowGap) / 2;
 
-      // Sign Box 1: Inspection By
-      doc.setDrawColor(148, 163, 184);
-      doc.setFillColor(255, 255, 255);
-      doc.rect(rightPanelX, sigY, sigBoxW, sigH, 'FD');
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(7.1);
-      doc.setTextColor(15, 76, 129);
-      doc.text('Inspection By (Inspector)', rightPanelX + 2.2, sigY + 4.2);
+      const signOffBoxes = [
+        {
+          col: 0, row: 0,
+          title: 'Inspection By (Inspector)',
+          nameLine: `Name: ${inspName} (${inspCert})`,
+          dateLine: `Date: ${inspDate}   Sign: ____________`,
+          withDigitalSig: true
+        },
+        {
+          col: 1, row: 0,
+          title: 'Contractor Supervisor',
+          nameLine: `Name: ${supName}`,
+          dateLine: 'Date: __________   Sign: ____________',
+          withDigitalSig: false
+        },
+        {
+          col: 0, row: 1,
+          title: 'Safety In-Charge',
+          nameLine: `Name: ${safetyIncharge}`,
+          dateLine: 'Date: __________   Sign: ____________',
+          withDigitalSig: false
+        },
+        {
+          col: 1, row: 1,
+          title: 'Engineer / HOD',
+          nameLine: `Name: ${engineerHod}`,
+          dateLine: 'Date: __________   Sign: ____________',
+          withDigitalSig: false
+        }
+      ];
 
-      if (hasSigned) {
-        try {
-          const sigImg = sigCanvas.toDataURL('image/png');
-          doc.addImage(sigImg, 'PNG', rightPanelX + 10, sigY + 5.2, 34, Math.min(11, sigH - 14));
-        } catch (e) {}
-      }
+      signOffBoxes.forEach(box => {
+        const bx = rightPanelX + box.col * (sigBoxW + sigColGap);
+        const by = sigGridY + box.row * (sigBoxH + sigRowGap);
 
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(6.7);
-      doc.setTextColor(30, 41, 59);
-      doc.text(doc.splitTextToSize(`Name: ${inspName} (${inspCert})`, sigBoxW - 4)[0], rightPanelX + 2.2, sigY + sigH - 5.2);
-      doc.text(`Date: ${inspDate}  Sign: __________`, rightPanelX + 2.2, sigY + sigH - 1.8);
+        doc.setDrawColor(148, 163, 184);
+        doc.setFillColor(255, 255, 255);
+        doc.rect(bx, by, sigBoxW, sigBoxH, 'FD');
 
-      // Sign Box 2: Safety In-Charge
-      const sig2X = rightPanelX + sigBoxW + sigGap;
-      doc.setDrawColor(148, 163, 184);
-      doc.setFillColor(255, 255, 255);
-      doc.rect(sig2X, sigY, sigBoxW, sigH, 'FD');
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(7.1);
-      doc.setTextColor(15, 76, 129);
-      doc.text('Safety In-Charge', sig2X + 2.2, sigY + 4.2);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(6.9);
+        doc.setTextColor(15, 76, 129);
+        doc.text(box.title, bx + 2.0, by + 3.6);
 
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(6.7);
-      doc.setTextColor(30, 41, 59);
-      doc.text(doc.splitTextToSize(`Name: ${safetyIncharge}`, sigBoxW - 4)[0], sig2X + 2.2, sigY + sigH - 5.2);
-      doc.text(`Date: __________  Sign: __________`, sig2X + 2.2, sigY + sigH - 1.8);
+        if (box.withDigitalSig && hasSigned) {
+          try {
+            const sigImg = sigCanvas.toDataURL('image/png');
+            const imgH = Math.max(5.5, Math.min(8.5, sigBoxH - 11.5));
+            doc.addImage(sigImg, 'PNG', bx + 16, by + 4.0, 32, imgH);
+          } catch (e) {}
+        }
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(6.4);
+        doc.setTextColor(30, 41, 59);
+        doc.text(doc.splitTextToSize(box.nameLine, sigBoxW - 3.5)[0], bx + 2.0, by + sigBoxH - 4.4);
+        doc.text(box.dateLine, bx + 2.0, by + sigBoxH - 1.4);
+      });
 
       // =======================================================================
-      // FOOTER ON BOTH PAGES + DISCREET BOTTOM-RIGHT CUSTOM APP CONTACT LINK
+      // CLEAN FOOTER ON BOTH PAGES (PROMO CONTACT REMOVED FROM REPORT)
       // =======================================================================
       while (doc.internal.getNumberOfPages() > 2) {
         doc.deletePage(doc.internal.getNumberOfPages());
       }
 
       const totalPages = doc.internal.getNumberOfPages();
-      const promoText = `Want this app customized for your company? Contact: ${CLIENT_CONFIG.contactPhoneDisplay}`;
 
       for (let i = 1; i <= totalPages; i++) {
         doc.setPage(i);
         doc.setDrawColor(226, 232, 240);
         doc.setLineWidth(0.2);
-        doc.line(marginX, pageH - 8.2, pageW - marginX, pageH - 8.2);
+        doc.line(marginX, pageH - 8.0, pageW - marginX, pageH - 8.0);
 
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(6.8);
         doc.setTextColor(100, 116, 139);
-        doc.text(`Scaffolding Inspection Checklist  |  Ref/Tag: ${refNo}  |  Page ${i} of ${totalPages}`, marginX, pageH - 4.2);
+        doc.text(`Scaffolding Inspection Checklist  |  Ref/Tag: ${refNo}  |  Date: ${inspDate}`, marginX, pageH - 4.0);
 
-        if (CLIENT_CONFIG.showPromoFooter) {
+        if (CLIENT_CONFIG.showPromoInPdf) {
+          const promoText = `Want this app customized for your company? Contact: ${CLIENT_CONFIG.contactPhoneDisplay}`;
           doc.setFont('helvetica', 'bold');
           doc.setFontSize(6.8);
           doc.setTextColor(15, 76, 129);
-          doc.text(promoText, pageW - marginX, pageH - 4.2, { align: 'right' });
-
+          doc.text(promoText, pageW - marginX, pageH - 4.0, { align: 'right' });
           const promoW = doc.getTextWidth(promoText);
-          doc.link(pageW - marginX - promoW, pageH - 7.2, promoW, 4.5, { url: CUSTOM_APP_WA_URL });
+          doc.link(pageW - marginX - promoW, pageH - 7.0, promoW, 4.5, { url: CUSTOM_APP_WA_URL });
+        } else {
+          doc.text(`Page ${i} of ${totalPages}`, pageW - marginX, pageH - 4.0, { align: 'right' });
         }
       }
 
@@ -2639,7 +2669,7 @@
 
     function resetFormPrompt() {
       if (!confirm('Reset current checklist, comments, and photos for a new scaffold? (Company, Logo, Project & Inspector details will remain saved)')) return;
-      ['areaLocation', 'referenceNo', 'ladderNo', 'dateErected', 'dateDismantle', 'ptwNo', 'structureTypeOther', 'designTypeOther', 'descriptionOther', 'dimL', 'dimW', 'dimH', 'supervisorName', 'inspectionResults', 'additionalComments'].forEach(id => {
+      ['areaLocation', 'referenceNo', 'ladderNo', 'dateErected', 'dateDismantle', 'ptwNo', 'structureTypeOther', 'designTypeOther', 'descriptionOther', 'dimL', 'dimW', 'dimH', 'supervisorName', 'engineerHod', 'inspectionResults', 'additionalComments'].forEach(id => {
         document.getElementById(id).value = '';
       });
       document.getElementById('dimVol').value = '0.00';
@@ -2653,4 +2683,4 @@
     }
   </script>
 </body>
-                                                                                                                  </html>
+  </html>
