@@ -180,7 +180,7 @@
       color: var(--primary);
     }
 
-    /* Multi-Option Chip Selectors (Structure Type / Design Type / Description) */
+    /* Multi-Option Chip Selectors */
     .chip-block {
       margin-top: 12px;
       padding-top: 10px;
@@ -569,6 +569,60 @@
       pointer-events: none;
     }
 
+    /* Compact Discreet Custom-App Promo Footer (Zero clutter) */
+    .promo-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 9px 13px;
+      margin: 6px 0 8px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      color: #334155;
+    }
+    .promo-strip strong {
+      color: var(--primary);
+    }
+    .promo-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .promo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .promo-link:hover { background: var(--primary-hover); }
+    .promo-call {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--primary);
+      border: 1px solid #cbd5e1;
+      text-decoration: none;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .promo-call:hover { border-color: var(--primary); }
+
     /* Bottom Action Bar */
     .sticky-footer {
       position: fixed;
@@ -669,6 +723,18 @@
       font-size: 0.86rem;
       cursor: pointer;
     }
+    .modal-promo {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .modal-promo a {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+    }
 
     .helper-note {
       font-size: 0.75rem;
@@ -684,7 +750,7 @@
     <div class="topbar-inner">
       <div class="brand">
         <h1>SCAFFOLDING INSPECTION CHECKLIST</h1>
-        <p>Comprehensive 12-Category Field Inspection &amp; Instant PDF Report</p>
+        <p>12-Category Field Inspection &amp; 2-Page A4 Landscape PDF Report</p>
       </div>
       <div id="liveTagPill" class="live-pill green">GREEN TAG — SAFE FOR USE</div>
     </div>
@@ -692,7 +758,7 @@
 
   <main class="container">
 
-    <!-- 1. Project & Scaffold Details (Covers all Page 1 fields) -->
+    <!-- 1. Project & Scaffold Details -->
     <section class="card">
       <div class="card-header">
         <div class="card-title">1. Project &amp; Scaffold Identification Details</div>
@@ -750,7 +816,7 @@
         </div>
       </div>
 
-      <!-- Structure Type (Duty) -->
+      <!-- Structure Type -->
       <div class="chip-block">
         <span class="chip-group-label">Structure Type (Select applicable)</span>
         <div class="chip-list" id="structureTypeGroup">
@@ -774,7 +840,7 @@
         </div>
       </div>
 
-      <!-- Description (Configuration) -->
+      <!-- Description -->
       <div class="chip-block">
         <span class="chip-group-label">Description (Scaffold Type)</span>
         <div class="chip-list" id="descriptionGroup">
@@ -928,7 +994,7 @@
       <input type="file" id="galleryInput" accept="image/*" multiple style="display:none;" onchange="handlePhotoFiles(this.files)" />
 
       <div id="photoPreviewGrid" class="photo-grid"></div>
-      <p class="helper-note">Attach up to 2 site photos (e.g., Full Scaffold View &amp; Access/Tag Close-up). Photos are automatically compressed and embedded in the downloaded PDF.</p>
+      <p class="helper-note">Attach up to 2 site photos (e.g., Full Scaffold View &amp; Access/Tag Close-up). Photos are automatically compressed and embedded on Page 2 of the Landscape PDF.</p>
     </section>
 
     <!-- 5. Inspector Digital Signature -->
@@ -943,6 +1009,15 @@
       </div>
     </section>
 
+    <!-- Subtle, Compact Custom-App Inquiry Footer -->
+    <div class="promo-strip">
+      <span><strong>Want this app customized for your company?</strong> Logo, policy checklist &amp; sheet sync available.</span>
+      <div class="promo-actions">
+        <a class="promo-link" href="https://wa.me/918007389008?text=Hi%2C%20I%20used%20the%20Scaffolding%20Inspection%20Checklist%20App%20and%20want%20a%20customized%20version%20for%20our%20company." target="_blank" rel="noopener">💬 +91 80073 89008</a>
+        <a class="promo-call" href="tel:+918007389008">📞 Call</a>
+      </div>
+    </div>
+
   </main>
 
   <!-- Fixed Bottom Submit Bar -->
@@ -950,7 +1025,7 @@
     <div class="footer-inner">
       <button type="button" class="btn-reset" onclick="resetFormPrompt()">Reset</button>
       <button type="button" class="btn-submit" id="submitBtn" onclick="submitAndGeneratePDF()">
-        <span>📄</span> Submit &amp; Auto-Download PDF
+        <span>📄</span> Submit &amp; Download 2-Page Landscape PDF
       </button>
     </div>
   </div>
@@ -958,12 +1033,16 @@
   <!-- Post-Submit Success Modal -->
   <div class="modal-backdrop" id="successModal">
     <div class="modal">
-      <h2>✓ Inspection PDF Downloaded!</h2>
-      <p id="modalSummaryText">Your complete scaffolding inspection checklist with photo evidence has been downloaded.</p>
+      <h2>✓ 2-Page Landscape PDF Downloaded!</h2>
+      <p id="modalSummaryText">Your complete 2-page landscape inspection report with site photo has been downloaded.</p>
       <div class="modal-btns">
         <button type="button" class="btn-outline" onclick="generatePDF()">⬇ Download PDF Again</button>
         <button type="button" class="btn-wa" onclick="shareWhatsApp()">💬 Share Summary on WhatsApp</button>
         <button type="button" class="btn-gray" onclick="closeModal()">Close / Keep Editing</button>
+      </div>
+      <div class="modal-promo">
+        Need this app with your company logo &amp; policy?
+        <a href="https://wa.me/918007389008?text=Hi%2C%20I%20want%20to%20customize%20the%20Scaffolding%20Inspection%20Checklist%20App%20for%20my%20company." target="_blank" rel="noopener">Contact +91 80073 89008</a>
       </div>
     </div>
   </div>
@@ -1106,7 +1185,7 @@
           { no: 2, text: "Length above platform at least 1.0m" },
           { no: 3, text: "Tied and secure both top & bottom" },
           { no: 4, text: "Firm base" },
-          { no: 5, text: "Correct slope 1:4 ratio (horizontal distance between feet and top support is 1/4 of working length; leaning at approx. 75 degree angle from ground)" },
+          { no: 5, text: "Correct slope 1:4 ratio (horizontal distance between feet and top support is 1/4 of working length; leaning at approx. 75 deg from ground)" },
           { no: 6, text: "Ladder Access Drop Gate fitted & functional" }
         ]
       },
@@ -1140,7 +1219,7 @@
       }
     ];
 
-    // Assign globally unique IDs to every point
+    // Assign globally unique IDs
     let globalCounter = 0;
     CHECKLIST_SECTIONS.forEach(sec => {
       sec.items.forEach(item => {
@@ -1161,6 +1240,8 @@
     let currentTag = 'GREEN';
     let manualTagOverride = false;
     let hasSigned = false;
+
+    const CUSTOM_APP_WA_URL = 'https://wa.me/918007389008?text=Hi%2C%20I%20saw%20the%20Scaffolding%20Inspection%20Checklist%20report%20and%20want%20this%20app%20customized%20for%20my%20company.';
 
     // =========================================================================
     // INITIALIZATION
@@ -1263,7 +1344,6 @@
       jumpNav.innerHTML = '';
 
       CHECKLIST_SECTIONS.forEach((sec, secIdx) => {
-        // Jump pill
         const pill = document.createElement('button');
         pill.type = 'button';
         pill.className = 'jump-pill';
@@ -1276,7 +1356,6 @@
         };
         jumpNav.appendChild(pill);
 
-        // Section Card
         const secDiv = document.createElement('div');
         secDiv.className = 'chk-section';
         secDiv.id = `sec_${sec.code}`;
@@ -1583,7 +1662,7 @@
     }
 
     // =========================================================================
-    // SUBMIT & AUTOMATIC VECTOR PDF GENERATION (WITH EMBEDDED PHOTOS)
+    // SUBMIT & STRICT 2-PAGE A4 LANDSCAPE PDF GENERATION
     // =========================================================================
     function submitAndGeneratePDF() {
       saveProfile();
@@ -1605,18 +1684,91 @@
       const refNo = document.getElementById('referenceNo').value.trim() || 'UNSPECIFIED';
       const dateVal = document.getElementById('inspDate').value || '';
       document.getElementById('modalSummaryText').textContent =
-        `Ref/Tag: ${refNo} | Status: ${currentTag} TAG | Date: ${dateVal} | Photos: ${attachedPhotos.length}`;
+        `Ref/Tag: ${refNo} | Status: ${currentTag} TAG | Date: ${dateVal} | 2-Page Landscape PDF | Photos: ${attachedPhotos.length}`;
       document.getElementById('successModal').classList.add('open');
+    }
+
+    function buildSectionRows(sectionSlice) {
+      const rows = [];
+      sectionSlice.forEach(sec => {
+        rows.push([{
+          content: sec.title,
+          colSpan: 4,
+          styles: { fillColor: [226, 232, 240], textColor: [15, 23, 42], fontStyle: 'bold', fontSize: 6.7, cellPadding: { top: 1.0, bottom: 1.0, left: 1.5, right: 1.5 } }
+        }]);
+        sec.items.forEach(item => {
+          const st = checklistState[item.uid].status;
+          let rem = (checklistState[item.uid].remark || '').trim();
+          if (rem.length > 42) rem = rem.slice(0, 39) + '...';
+          const statusLabel = st === 'YES' ? 'YES' : st === 'NO' ? 'NO' : st === 'NA' ? 'N/A' : '-';
+          rows.push([String(item.no), item.text, statusLabel, rem]);
+        });
+      });
+      return rows;
+    }
+
+    function renderChecklistColumn(doc, sectionSlice, startY, leftMargin, rightMargin, fontSize, padY) {
+      doc.autoTable({
+        startY: startY,
+        margin: { left: leftMargin, right: rightMargin, top: 6, bottom: 9 },
+        theme: 'grid',
+        pageBreak: 'avoid',
+        head: [['#', 'Scaffolding Inspection Criteria', 'Status', 'Remarks']],
+        body: buildSectionRows(sectionSlice),
+        headStyles: {
+          fillColor: [15, 76, 129],
+          textColor: [255, 255, 255],
+          fontStyle: 'bold',
+          fontSize: 6.8,
+          cellPadding: { top: 1.1, bottom: 1.1, left: 1.2, right: 1.2 }
+        },
+        styles: {
+          fontSize: fontSize,
+          cellPadding: { top: padY, bottom: padY, left: 1.2, right: 1.2 },
+          textColor: [30, 41, 59],
+          lineColor: [203, 213, 225],
+          lineWidth: 0.18,
+          valign: 'middle',
+          overflow: 'linebreak'
+        },
+        columnStyles: {
+          0: { cellWidth: 6.5, halign: 'center', fontStyle: 'bold' },
+          1: { cellWidth: 85.0 },
+          2: { cellWidth: 15.0, halign: 'center', fontStyle: 'bold' },
+          3: { cellWidth: 32.0 }
+        },
+        didParseCell: function (data) {
+          if (data.section === 'body' && data.column.index === 2) {
+            const txt = data.cell.raw;
+            if (txt === 'YES') {
+              data.cell.styles.fillColor = [220, 252, 231];
+              data.cell.styles.textColor = [22, 101, 52];
+            } else if (txt === 'NO') {
+              data.cell.styles.fillColor = [254, 226, 226];
+              data.cell.styles.textColor = [153, 27, 27];
+            } else if (txt === 'N/A') {
+              data.cell.styles.fillColor = [241, 245, 249];
+              data.cell.styles.textColor = [71, 85, 105];
+            }
+          }
+        }
+      });
+      return doc.lastAutoTable.finalY;
     }
 
     function generatePDF() {
       const { jsPDF } = window.jspdf;
-      const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      // A4 Landscape: 297mm x 210mm
+      const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
 
-      const pageW = doc.internal.pageSize.getWidth();
-      const pageH = doc.internal.pageSize.getHeight();
-      const margin = 11;
-      const contentW = pageW - margin * 2;
+      const pageW = doc.internal.pageSize.getWidth();   // 297
+      const pageH = doc.internal.pageSize.getHeight();  // 210
+      const marginX = 8;
+      const contentW = pageW - marginX * 2;             // 281
+      const colGap = 4;
+      const halfW = (contentW - colGap) / 2;            // 138.5
+      const rightColLeft = marginX + halfW + colGap;    // 150.5
+      const leftColRight = pageW - (marginX + halfW);   // 150.5
 
       const val = (id, fallback = '-') => (document.getElementById(id).value || '').trim() || fallback;
       const company        = val('companyName', '');
@@ -1663,14 +1815,16 @@
       };
       const tCol = tagColors[currentTag] || tagColors.GREEN;
 
-      // ---- TOP HEADER BANNER ----
+      // =======================================================================
+      // PAGE 1 — HEADER + METADATA + KPI STRIP + CATEGORIES 1–6 (2 COLUMNS)
+      // =======================================================================
       doc.setFillColor(15, 76, 129);
-      doc.rect(margin, 9, contentW, 17, 'F');
+      doc.rect(marginX, 6, contentW, 12.5, 'F');
 
       doc.setTextColor(255, 255, 255);
       doc.setFont('helvetica', 'bold');
-      doc.setFontSize(13);
-      doc.text('SCAFFOLDING INSPECTION CHECKLIST', margin + 4, 16.2);
+      doc.setFontSize(12);
+      doc.text('SCAFFOLDING INSPECTION CHECKLIST REPORT', marginX + 3.5, 11.8);
 
       const subParts = [];
       if (company) subParts.push(company);
@@ -1679,223 +1833,263 @@
       const subText = subParts.length ? subParts.join('  |  ') : 'Daily Field Scaffolding Safety Inspection Record';
 
       doc.setFont('helvetica', 'normal');
-      doc.setFontSize(8.2);
-      doc.text(doc.splitTextToSize(subText, contentW - 60)[0], margin + 4, 22.5);
+      doc.setFontSize(7.8);
+      doc.text(doc.splitTextToSize(subText, contentW - 60)[0], marginX + 3.5, 16.6);
 
       // Status Badge
       doc.setFillColor(...tCol.bg);
-      doc.roundedRect(pageW - margin - 50, 11.8, 46, 11.5, 2, 2, 'F');
+      doc.roundedRect(pageW - marginX - 50, 7.8, 47, 9, 1.8, 1.8, 'F');
       doc.setTextColor(255, 255, 255);
       doc.setFont('helvetica', 'bold');
-      doc.setFontSize(8.2);
-      doc.text(tCol.label, pageW - margin - 27, 18.8, { align: 'center' });
+      doc.setFontSize(8);
+      doc.text(tCol.label, pageW - marginX - 26.5, 13.4, { align: 'center' });
 
-      // ---- PAGE 1 METADATA TABLE ----
+      // 6-Column Compact Metadata Grid (5 Rows)
       doc.autoTable({
-        startY: 28.5,
-        margin: { left: margin, right: margin },
+        startY: 20,
+        margin: { left: marginX, right: marginX },
         theme: 'grid',
-        styles: { fontSize: 7.4, cellPadding: 1.9, textColor: [15, 23, 42], lineColor: [203, 213, 225], lineWidth: 0.2, overflow: 'linebreak' },
+        styles: {
+          fontSize: 6.9,
+          cellPadding: { top: 1.2, bottom: 1.2, left: 1.6, right: 1.6 },
+          textColor: [15, 23, 42],
+          lineColor: [203, 213, 225],
+          lineWidth: 0.18,
+          overflow: 'linebreak'
+        },
         columnStyles: {
-          0: { fontStyle: 'bold', fillColor: [241, 245, 249], cellWidth: 28 },
-          1: { cellWidth: 66 },
-          2: { fontStyle: 'bold', fillColor: [241, 245, 249], cellWidth: 29 },
-          3: { cellWidth: 65 }
+          0: { fontStyle: 'bold', fillColor: [241, 245, 249], cellWidth: 25 },
+          1: { cellWidth: 68.5 },
+          2: { fontStyle: 'bold', fillColor: [241, 245, 249], cellWidth: 26 },
+          3: { cellWidth: 68 },
+          4: { fontStyle: 'bold', fillColor: [241, 245, 249], cellWidth: 26 },
+          5: { cellWidth: 67.5 }
         },
         body: [
-          ['Project', projectName, 'Project Location', projectLoc],
-          ['Area Location', areaLoc, 'Reference / Tag No.', refNo],
-          ['Structure Type', structureType, 'Design Type', designType],
-          ['Description', description, 'Ladder No. / PTW', `Ladder: ${ladderNo}  |  PTW: ${ptwNo}`],
-          ['Date Erected', dateErected, 'Date of Inspection', `${inspDate} (${inspTime} hrs)`],
-          ['Next Due Date', nextDue, 'Date Dismantle', dateDismantle],
-          ['Dimensions', `L:${dimL}m x W:${dimW}m x H:${dimH}m (Vol: ${dimVol} m3)`, 'Erected By (Sup.)', supName],
-          ['Inspection By', `${inspName} (ID: ${inspCert})`, 'Safety In-Charge', safetyIncharge]
+          ['Project', projectName, 'Project Location', projectLoc, 'Area Location', areaLoc],
+          ['Ref / Tag No.', refNo, 'Ladder / PTW No.', `Ladder: ${ladderNo} | PTW: ${ptwNo}`, 'Date Erected / Sup.', `${dateErected} | Sup: ${supName}`],
+          ['Structure Type', structureType, 'Design Type', designType, 'Description', description],
+          ['Inspection Date', `${inspDate} (${inspTime} hrs)`, 'Next Due (+7d)', nextDue, 'Date Dismantle', dateDismantle],
+          ['Dimensions', `L:${dimL}m x W:${dimW}m x H:${dimH}m (Vol: ${dimVol} m3)`, 'Inspection By', `${inspName} (ID: ${inspCert})`, 'Safety In-Charge', safetyIncharge]
         ]
       });
 
-      // ---- SUMMARY KPI STRIP ----
-      let y = doc.lastAutoTable.finalY + 2.5;
+      // KPI Summary Strip
+      let p1Y = doc.lastAutoTable.finalY + 2;
       doc.setFillColor(248, 250, 252);
       doc.setDrawColor(203, 213, 225);
-      doc.rect(margin, y, contentW, 7.5, 'FD');
+      doc.rect(marginX, p1Y, contentW, 6.2, 'FD');
 
       doc.setFont('helvetica', 'bold');
-      doc.setFontSize(7.8);
+      doc.setFontSize(7.4);
       doc.setTextColor(15, 23, 42);
-      doc.text(`TOTAL POINTS: ${total}`, margin + 3.5, y + 5);
+      doc.text(`TOTAL CRITERIA: ${total}`, marginX + 3.5, p1Y + 4.2);
       doc.setTextColor(22, 101, 52);
-      doc.text(`YES: ${yesCount}`, margin + 42, y + 5);
+      doc.text(`YES (SAFE): ${yesCount}`, marginX + 54, p1Y + 4.2);
       doc.setTextColor(153, 27, 27);
-      doc.text(`NO: ${noCount}`, margin + 68, y + 5);
+      doc.text(`NO (DEFECT): ${noCount}`, marginX + 98, p1Y + 4.2);
       doc.setTextColor(71, 85, 105);
-      doc.text(`N/A: ${naCount}  |  UNMARKED: ${pending}`, margin + 94, y + 5);
+      doc.text(`N/A: ${naCount}   |   UNMARKED: ${pending}`, marginX + 145, p1Y + 4.2);
       doc.setTextColor(15, 76, 129);
-      doc.text(`COMPLIANCE: ${score}%`, pageW - margin - 3.5, y + 5, { align: 'right' });
+      doc.text(`COMPLIANCE SCORE: ${score}%`, pageW - marginX - 3.5, p1Y + 4.2, { align: 'right' });
 
-      // ---- 12-CATEGORY, 81-POINT CHECKLIST TABLE ----
-      const rows = [];
-      CHECKLIST_SECTIONS.forEach(sec => {
-        rows.push([{
-          content: sec.title,
-          colSpan: 4,
-          styles: { fillColor: [226, 232, 240], textColor: [15, 23, 42], fontStyle: 'bold', fontSize: 7.6 }
-        }]);
-        sec.items.forEach(item => {
-          const st = checklistState[item.uid].status;
-          const rem = checklistState[item.uid].remark || '';
-          const statusLabel = st === 'YES' ? 'YES [OK]' : st === 'NO' ? 'NO [X]' : st === 'NA' ? 'N/A' : '-';
-          rows.push([String(item.no), item.text, statusLabel, rem]);
-        });
-      });
+      // Page 1 Checklist: Left = Categories 1–3 (21 items), Right = Categories 4–6 (18 items)
+      const p1TableY = p1Y + 7.8;
+      doc.setPage(1);
+      renderChecklistColumn(doc, CHECKLIST_SECTIONS.slice(0, 3), p1TableY, marginX, leftColRight, 6.6, 0.95);
+      doc.setPage(1);
+      renderChecklistColumn(doc, CHECKLIST_SECTIONS.slice(3, 6), p1TableY, rightColLeft, marginX, 6.6, 0.95);
 
-      doc.autoTable({
-        startY: y + 9.5,
-        margin: { left: margin, right: margin },
-        theme: 'grid',
-        head: [['#', 'Scaffolding Inspection Criteria', 'Status', 'Remarks / Action']],
-        body: rows,
-        headStyles: { fillColor: [15, 76, 129], textColor: [255, 255, 255], fontStyle: 'bold', fontSize: 7.6 },
-        styles: { fontSize: 7.0, cellPadding: 1.45, textColor: [30, 41, 59], lineColor: [203, 213, 225], lineWidth: 0.2, valign: 'middle', overflow: 'linebreak' },
-        columnStyles: {
-          0: { cellWidth: 8, halign: 'center', fontStyle: 'bold' },
-          1: { cellWidth: 116 },
-          2: { cellWidth: 21, halign: 'center', fontStyle: 'bold' },
-          3: { cellWidth: 43 }
-        },
-        didParseCell: function (data) {
-          if (data.section === 'body' && data.column.index === 2) {
-            const txt = data.cell.raw;
-            if (txt === 'YES [OK]') {
-              data.cell.styles.fillColor = [220, 252, 231];
-              data.cell.styles.textColor = [22, 101, 52];
-            } else if (txt === 'NO [X]') {
-              data.cell.styles.fillColor = [254, 226, 226];
-              data.cell.styles.textColor = [153, 27, 27];
-            } else if (txt === 'N/A') {
-              data.cell.styles.fillColor = [241, 245, 249];
-              data.cell.styles.textColor = [71, 85, 105];
-            }
-          }
-        }
-      });
+      // =======================================================================
+      // PAGE 2 — HEADER + CATEGORIES 7–12 (2 COLUMNS) + PHOTOS + COMMENTS + SIGN
+      // =======================================================================
+      doc.addPage('a4', 'landscape');
+      doc.setPage(2);
 
-      // ---- RESULTS & ADDITIONAL COMMENTS ----
-      y = doc.lastAutoTable.finalY + 5;
-      if (y > pageH - 42) { doc.addPage(); y = 14; }
+      // Compact Page 2 Header Strip
+      doc.setFillColor(15, 76, 129);
+      doc.rect(marginX, 6, contentW, 8.2, 'F');
+      doc.setTextColor(255, 255, 255);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(9.5);
+      doc.text('SCAFFOLDING INSPECTION CHECKLIST (CONTINUED — PART 2 OF 2)', marginX + 3.5, 11.3);
 
-      doc.autoTable({
-        startY: y,
-        margin: { left: margin, right: margin },
-        theme: 'grid',
-        styles: { fontSize: 7.6, cellPadding: 2.2, textColor: [15, 23, 42], lineColor: [203, 213, 225], lineWidth: 0.2, overflow: 'linebreak' },
-        columnStyles: {
-          0: { fontStyle: 'bold', fillColor: [241, 245, 249], cellWidth: 46 },
-          1: { cellWidth: contentW - 46 }
-        },
-        body: [
-          ['Results & Comments of Inspection', inspResults],
-          ['Additional Comments', addComments]
-        ]
-      });
-      y = doc.lastAutoTable.finalY + 5;
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(7.6);
+      doc.text(`Ref/Tag: ${refNo}  |  Area: ${areaLoc}  |  Date: ${inspDate}`, pageW - marginX - 54, 11.2, { align: 'right' });
 
-      // ---- ATTACHED SCAFFOLD PHOTO(S) ----
+      doc.setFillColor(...tCol.bg);
+      doc.roundedRect(pageW - marginX - 49, 7.1, 46, 6, 1.5, 1.5, 'F');
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(7.2);
+      doc.text(tCol.label, pageW - marginX - 26, 11.0, { align: 'center' });
+
+      // Page 2 Checklist: Left = Categories 7–9 (22 items), Right = Categories 10–12 (20 items)
+      const p2TableY = 15.6;
+      const left2EndY = renderChecklistColumn(doc, CHECKLIST_SECTIONS.slice(6, 9), p2TableY, marginX, leftColRight, 6.3, 0.78);
+      doc.setPage(2);
+      const right2EndY = renderChecklistColumn(doc, CHECKLIST_SECTIONS.slice(9, 12), p2TableY, rightColLeft, marginX, 6.3, 0.78);
+
+      // ---- PAGE 2 BOTTOM ZONE (PHOTOS LEFT | COMMENTS & SIGNATURES RIGHT) ----
+      doc.setPage(2);
+      const bottomStartY = Math.min(Math.max(left2EndY, right2EndY) + 3, 140);
+      const bottomLimitY = pageH - 10; // 200mm (leaves 10mm for clean footer)
+      const bottomH = Math.max(54, bottomLimitY - bottomStartY);
+
+      const photoPanelW = 143;
+      const rightPanelX = marginX + photoPanelW + 4;
+      const rightPanelW = contentW - photoPanelW - 4; // 134mm
+
+      // LEFT PANEL: SCAFFOLD SITE PHOTOGRAPH EVIDENCE
+      doc.setFillColor(15, 76, 129);
+      doc.rect(marginX, bottomStartY, photoPanelW, 5.8, 'F');
+      doc.setTextColor(255, 255, 255);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(7.5);
+      doc.text('SCAFFOLD SITE PHOTOGRAPH EVIDENCE', marginX + 2.5, bottomStartY + 4.0);
+
+      const photoBodyY = bottomStartY + 5.8;
+      const photoBodyH = bottomH - 5.8;
+      doc.setDrawColor(203, 213, 225);
+      doc.setFillColor(255, 255, 255);
+      doc.rect(marginX, photoBodyY, photoPanelW, photoBodyH, 'FD');
+
       if (attachedPhotos.length > 0) {
-        const neededHeight = 82;
-        if (y + neededHeight > pageH - 36) {
-          doc.addPage();
-          y = 14;
-        }
-
-        doc.setFillColor(15, 76, 129);
-        doc.rect(margin, y, contentW, 6.8, 'F');
-        doc.setTextColor(255, 255, 255);
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(8.2);
-        doc.text('SCAFFOLD SITE PHOTOGRAPH EVIDENCE', margin + 3, y + 4.7);
-        y += 8.8;
-
         const count = attachedPhotos.length;
-        const boxW = count === 1 ? contentW : (contentW - 6) / 2;
-        const maxImgH = count === 1 ? 82 : 68;
+        const innerGap = 3;
+        const slotW = count === 1 ? (photoPanelW - 4) : (photoPanelW - 4 - innerGap) / 2;
+        const captionH = 4.8;
+        const availH = photoBodyH - 4 - captionH;
 
         attachedPhotos.forEach((p, idx) => {
-          const boxX = margin + (idx * (boxW + 6));
-          doc.setDrawColor(203, 213, 225);
-          doc.setFillColor(255, 255, 255);
-          doc.rect(boxX, y, boxW, maxImgH + 9, 'FD');
+          const slotX = marginX + 2 + idx * (slotW + innerGap);
+          const slotY = photoBodyY + 2;
 
-          const pad = 2;
-          const availW = boxW - pad * 2;
-          const availH = maxImgH - pad * 2;
-          const ratio = Math.min(availW / p.width, availH / p.height);
+          const ratio = Math.min(slotW / p.width, availH / p.height);
           const drawW = p.width * ratio;
           const drawH = p.height * ratio;
-          const imgX = boxX + (boxW - drawW) / 2;
-          const imgY = y + pad + (availH - drawH) / 2;
+          const imgX = slotX + (slotW - drawW) / 2;
+          const imgY = slotY + (availH - drawH) / 2;
 
           doc.addImage(p.dataUrl, 'JPEG', imgX, imgY, drawW, drawH);
 
           doc.setFont('helvetica', 'normal');
-          doc.setFontSize(7.1);
+          doc.setFontSize(6.5);
           doc.setTextColor(71, 85, 105);
-          doc.text(`Photo ${idx + 1} | Ref/Tag: ${refNo} | Captured: ${p.timestamp}`, boxX + 2.5, y + maxImgH + 5.8);
+          doc.text(`Photo ${idx + 1} | Tag: ${refNo} | ${p.timestamp}`, slotX + slotW / 2, photoBodyY + photoBodyH - 1.6, { align: 'center' });
         });
-
-        y += maxImgH + 14;
+      } else {
+        doc.setFont('helvetica', 'italic');
+        doc.setFontSize(8);
+        doc.setTextColor(148, 163, 184);
+        doc.text('No site photograph attached for this inspection.', marginX + photoPanelW / 2, photoBodyY + photoBodyH / 2, { align: 'center' });
       }
 
-      // ---- SIGN-OFF BLOCKS (Inspector & Safety In-Charge) ----
-      if (y > pageH - 34) {
-        doc.addPage();
-        y = 16;
-      }
+      // RIGHT PANEL — TOP HALF: RESULTS & ADDITIONAL COMMENTS
+      const commentsH = Math.round(bottomH * 0.48);
+      const sigY = bottomStartY + commentsH + 2.5;
+      const sigH = bottomH - commentsH - 2.5;
 
-      const sigBoxW = (contentW - 8) / 2;
-      const sigBoxH = 26;
-
-      // Left: Inspection By
-      doc.setDrawColor(148, 163, 184);
-      doc.rect(margin, y, sigBoxW, sigBoxH);
+      doc.setFillColor(15, 76, 129);
+      doc.rect(rightPanelX, bottomStartY, rightPanelW, 5.8, 'F');
+      doc.setTextColor(255, 255, 255);
       doc.setFont('helvetica', 'bold');
-      doc.setFontSize(8);
+      doc.setFontSize(7.5);
+      doc.text('RESULTS, COMMENTS & CORRECTIVE ACTION', rightPanelX + 2.5, bottomStartY + 4.0);
+
+      doc.setDrawColor(203, 213, 225);
+      doc.setFillColor(248, 250, 252);
+      doc.rect(rightPanelX, bottomStartY + 5.8, rightPanelW, commentsH - 5.8, 'FD');
+
+      doc.setTextColor(15, 23, 42);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(6.9);
+      doc.text('Inspection Results:', rightPanelX + 2.2, bottomStartY + 9.8);
+      doc.setFont('helvetica', 'normal');
+      const resLines = doc.splitTextToSize(inspResults, rightPanelW - 28).slice(0, 2);
+      doc.text(resLines, rightPanelX + 25.5, bottomStartY + 9.8);
+
+      const addY = bottomStartY + 10.2 + Math.max(1, resLines.length) * 3.4 + 1.2;
+      doc.setFont('helvetica', 'bold');
+      doc.text('Additional Notes:', rightPanelX + 2.2, addY);
+      doc.setFont('helvetica', 'normal');
+      const addLines = doc.splitTextToSize(addComments, rightPanelW - 28).slice(0, 2);
+      doc.text(addLines, rightPanelX + 25.5, addY);
+
+      // RIGHT PANEL — BOTTOM HALF: DUAL SIGN-OFF BOXES
+      const sigGap = 3;
+      const sigBoxW = (rightPanelW - sigGap) / 2;
+
+      // Sign Box 1: Inspection By
+      doc.setDrawColor(148, 163, 184);
+      doc.setFillColor(255, 255, 255);
+      doc.rect(rightPanelX, sigY, sigBoxW, sigH, 'FD');
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(7.1);
       doc.setTextColor(15, 76, 129);
-      doc.text("Inspection By (Inspector's Name / Signature)", margin + 3, y + 5);
+      doc.text('Inspection By (Inspector)', rightPanelX + 2.2, sigY + 4.2);
 
       if (hasSigned) {
         try {
           const sigImg = sigCanvas.toDataURL('image/png');
-          doc.addImage(sigImg, 'PNG', margin + 12, y + 6, 42, 12);
+          doc.addImage(sigImg, 'PNG', rightPanelX + 10, sigY + 5.2, 34, Math.min(11, sigH - 14));
         } catch (e) {}
       }
 
       doc.setFont('helvetica', 'normal');
-      doc.setFontSize(7.5);
+      doc.setFontSize(6.7);
       doc.setTextColor(30, 41, 59);
-      doc.text(`Name: ${inspName}  |  ID: ${inspCert}`, margin + 3, y + 20.5);
-      doc.text(`Date: ${inspDate}   Sign: ____________________`, margin + 3, y + 24.5);
+      doc.text(doc.splitTextToSize(`Name: ${inspName} (${inspCert})`, sigBoxW - 4)[0], rightPanelX + 2.2, sigY + sigH - 5.2);
+      doc.text(`Date: ${inspDate}  Sign: __________`, rightPanelX + 2.2, sigY + sigH - 1.8);
 
-      // Right: Safety In-Charge
-      const rightX = margin + sigBoxW + 8;
-      doc.rect(rightX, y, sigBoxW, sigBoxH);
+      // Sign Box 2: Safety In-Charge
+      const sig2X = rightPanelX + sigBoxW + sigGap;
+      doc.setDrawColor(148, 163, 184);
+      doc.setFillColor(255, 255, 255);
+      doc.rect(sig2X, sigY, sigBoxW, sigH, 'FD');
       doc.setFont('helvetica', 'bold');
-      doc.setFontSize(8);
+      doc.setFontSize(7.1);
       doc.setTextColor(15, 76, 129);
-      doc.text('Safety In-Charge', rightX + 3, y + 5);
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(7.5);
-      doc.setTextColor(30, 41, 59);
-      doc.text(`Name: ${safetyIncharge}`, rightX + 3, y + 20.5);
-      doc.text(`Date: __________   Sign: ____________________`, rightX + 3, y + 24.5);
+      doc.text('Safety In-Charge', sig2X + 2.2, sigY + 4.2);
 
-      // Page Footer Numbers
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(6.7);
+      doc.setTextColor(30, 41, 59);
+      doc.text(doc.splitTextToSize(`Name: ${safetyIncharge}`, sigBoxW - 4)[0], sig2X + 2.2, sigY + sigH - 5.2);
+      doc.text(`Date: __________  Sign: __________`, sig2X + 2.2, sigY + sigH - 1.8);
+
+      // =======================================================================
+      // FOOTER ON BOTH PAGES + DISCREET BOTTOM-RIGHT CUSTOM APP CONTACT LINK
+      // =======================================================================
+      // Guarantee strictly 2 pages (remove any stray page if created)
+      while (doc.internal.getNumberOfPages() > 2) {
+        doc.deletePage(doc.internal.getNumberOfPages());
+      }
+
       const totalPages = doc.internal.getNumberOfPages();
+      const promoText = 'Want this app customized for your company? Contact: +91 80073 89008';
+
       for (let i = 1; i <= totalPages; i++) {
         doc.setPage(i);
-        doc.setFontSize(7);
-        doc.setTextColor(148, 163, 184);
-        doc.text(`Scaffolding Inspection Checklist | Ref/Tag: ${refNo} | Page ${i} of ${totalPages}`, pageW / 2, pageH - 5, { align: 'center' });
+        doc.setDrawColor(226, 232, 240);
+        doc.setLineWidth(0.2);
+        doc.line(marginX, pageH - 8.2, pageW - marginX, pageH - 8.2);
+
+        // Left corner: Document metadata & page number
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(6.8);
+        doc.setTextColor(100, 116, 139);
+        doc.text(`Scaffolding Inspection Checklist  |  Ref/Tag: ${refNo}  |  Page ${i} of ${totalPages}`, marginX, pageH - 4.2);
+
+        // Right corner: Discreet, clickable custom-app inquiry CTA
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(6.8);
+        doc.setTextColor(15, 76, 129);
+        doc.text(promoText, pageW - marginX, pageH - 4.2, { align: 'right' });
+
+        // Make the corner CTA clickable in PDF viewers
+        const promoW = doc.getTextWidth(promoText);
+        doc.link(pageW - marginX - promoW, pageH - 7.2, promoW, 4.5, { url: CUSTOM_APP_WA_URL });
       }
 
       const safeRef = refNo.replace(/[^a-zA-Z0-9_-]/g, '_');
