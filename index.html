@@ -147,16 +147,28 @@
       flex-wrap: wrap;
     }
 
-    .grid-2 {
+    .grid-3 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 10px;
     }
 
-    .grid-3 {
+    .dim-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(3, 1fr) auto;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .vol-badge {
+      background: #e0f2fe;
+      color: #075985;
+      border: 1px solid #7dd3fc;
+      border-radius: 6px;
+      padding: 8px 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      white-space: nowrap;
     }
 
     .field label {
@@ -172,7 +184,7 @@
       padding: 8px 10px;
       border: 1px solid var(--border);
       border-radius: 6px;
-      font-size: 13.5px;
+      font-size: 13px;
       font-family: inherit;
       color: var(--text);
       background: #fff;
@@ -446,7 +458,7 @@
       width: 794px;
       height: 1123px;
       background: #ffffff;
-      padding: 10px 12px 8px 12px;
+      padding: 9px 11px 7px 11px;
       font-family: 'Segoe UI', Arial, sans-serif;
       color: #0f172a;
       display: flex;
@@ -459,12 +471,12 @@
       background: #0e3a5d;
       color: #ffffff;
       border-radius: 4px 4px 0 0;
-      padding: 6px 10px;
+      padding: 5px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      min-height: 36px;
+      min-height: 34px;
       flex-shrink: 0;
     }
 
@@ -478,29 +490,45 @@
       background: #ffffff;
       border-radius: 3px;
       padding: 2px 6px;
-      height: 25px;
+      height: 24px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
     .rpt-logo-wrap img {
-      max-height: 21px;
-      max-width: 86px;
+      max-height: 20px;
+      max-width: 84px;
       object-fit: contain;
     }
 
     .rpt-title {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 800;
       letter-spacing: 0.45px;
       text-transform: uppercase;
     }
 
+    .rpt-banner-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rpt-contractor-chip {
+      font-size: 8.2px;
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+
+    .rpt-contractor-chip strong {
+      color: #ffffff;
+    }
+
     .rpt-status-pill {
-      font-size: 8.8px;
+      font-size: 8.5px;
       font-weight: 800;
-      padding: 3px 8px;
+      padding: 2.5px 8px;
       border-radius: 3px;
       background: #ffffff;
       color: #0e3a5d;
@@ -511,34 +539,43 @@
     .rpt-status-pill.st-RED    { background: #fee2e2; color: #991b1b; }
     .rpt-status-pill.st-YELLOW { background: #fef9c3; color: #854d0e; }
 
-    /* Compact Metadata Bar */
-    .rpt-meta-bar {
-      display: grid;
-      grid-template-columns: 1.05fr 1.65fr 1.3fr 0.85fr;
-      border: 1px solid #94a3b8;
-      border-top: none;
-      background: #f8fafc;
-      font-size: 8.6px;
+    /* 6-Row Structured Metadata Grid */
+    .rpt-meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
       flex-shrink: 0;
     }
 
-    .rpt-meta-cell {
-      padding: 3.5px 6px;
-      border-right: 1px solid #cbd5e1;
+    .rpt-meta-table td {
+      border: 1px solid #94a3b8;
+      padding: 2.2px 5px;
+      font-size: 8.1px;
+      line-height: 1.15;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .rpt-meta-cell:last-child { border-right: none; }
-    .rpt-meta-cell span { color: #64748b; font-weight: 600; }
-    .rpt-meta-cell strong { color: #0f172a; }
+    .rpt-meta-lbl {
+      background: #e2e8f0;
+      color: #0e3a5d;
+      font-weight: 800;
+      width: 13%;
+    }
+
+    .rpt-meta-val {
+      background: #f8fafc;
+      color: #0f172a;
+      font-weight: 600;
+      width: 37%;
+    }
 
     /* Main 2-Column Balanced Checklist Grid */
     .rpt-body-wrap {
       flex: 1;
       overflow: hidden;
-      padding-top: 6px;
+      padding-top: 5px;
       display: flex;
       flex-direction: column;
     }
@@ -565,7 +602,7 @@
       height: 100%;
     }
 
-    /* Larger, Cleaner Table Typography */
+    /* Checklist Table Typography */
     .rpt-table {
       width: 100%;
       border-collapse: collapse;
@@ -575,18 +612,18 @@
     .rpt-table th {
       background: #0e3a5d;
       color: #ffffff;
-      font-size: 8.4px;
+      font-size: 8.1px;
       font-weight: 700;
-      padding: 3.2px 4px;
+      padding: 2.8px 4px;
       text-align: left;
       border: 1px solid #0e3a5d;
     }
 
     .rpt-table td {
       border: 1px solid #cbd5e1;
-      padding: 2.1px 3.8px;
-      font-size: 8.3px;
-      line-height: 1.15;
+      padding: 1.8px 3.5px;
+      font-size: 8px;
+      line-height: 1.13;
       vertical-align: middle;
       word-wrap: break-word;
     }
@@ -595,26 +632,26 @@
       background: #dce7f2;
       color: #0e3a5d;
       font-weight: 800;
-      font-size: 8.5px;
+      font-size: 8.2px;
       text-align: center;
-      padding: 2.6px 4px;
+      padding: 2.2px 4px;
       letter-spacing: 0.25px;
     }
 
     .rpt-num { text-align: center; font-weight: 700; color: #334155; }
-    .rpt-st  { text-align: center; font-weight: 800; font-size: 8px; }
+    .rpt-st  { text-align: center; font-weight: 800; font-size: 7.7px; }
     .rpt-st-YES { background: #dcfce7; color: #166534; }
     .rpt-st-NO  { background: #fee2e2; color: #991b1b; }
     .rpt-st-NA  { background: #f1f5f9; color: #475569; }
-    .rpt-rmk { font-size: 7.7px; color: #334155; }
+    .rpt-rmk { font-size: 7.4px; color: #334155; }
 
     /* Right-Column Summary + Single Large Photo Panel (Below Section 12) */
     .rpt-summary-card {
-      margin-top: 6px;
+      margin-top: 5px;
       border: 1px solid #94a3b8;
       border-radius: 4px;
       background: #f8fafc;
-      padding: 5px 8px;
+      padding: 4px 7px;
       flex-shrink: 0;
     }
 
@@ -622,27 +659,27 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 8.3px;
+      font-size: 8px;
       font-weight: 800;
       color: #0e3a5d;
       border-bottom: 1px solid #cbd5e1;
-      padding-bottom: 3px;
-      margin-bottom: 4px;
+      padding-bottom: 2px;
+      margin-bottom: 3px;
     }
 
     .rpt-summary-remarks {
-      font-size: 8.2px;
-      line-height: 1.25;
+      font-size: 7.9px;
+      line-height: 1.2;
       color: #1e293b;
       word-wrap: break-word;
     }
 
     .rpt-single-photo-card {
-      margin-top: 6px;
+      margin-top: 5px;
       border: 1px solid #94a3b8;
       border-radius: 4px;
       background: #ffffff;
-      padding: 5px 6px;
+      padding: 4px 6px;
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -651,12 +688,12 @@
     }
 
     .rpt-photo-title {
-      font-size: 8.2px;
+      font-size: 7.9px;
       font-weight: 800;
       color: #0e3a5d;
       text-transform: uppercase;
       border-bottom: 1px solid #e2e8f0;
-      padding-bottom: 3px;
+      padding-bottom: 2px;
       margin-bottom: 4px;
       display: flex;
       justify-content: space-between;
@@ -676,7 +713,7 @@
       overflow: hidden;
     }
 
-    /* Native aspect-ratio preservation for html2canvas (prevents image stretching) */
+    /* Native aspect-ratio preservation for html2canvas */
     .rpt-photo-frame img {
       max-width: 100%;
       max-height: 100%;
@@ -686,36 +723,36 @@
     }
 
     .rpt-photo-empty {
-      font-size: 8.5px;
+      font-size: 8.2px;
       color: #94a3b8;
       text-align: center;
-      padding: 12px;
+      padding: 10px;
     }
 
     /* Manual Signature Strip (Bottom of A4 Page) */
     .rpt-sign-strip {
-      margin-top: 6px;
+      margin-top: 5px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       border-top: 1.5px solid #0e3a5d;
-      padding-top: 5px;
+      padding-top: 4px;
       flex-shrink: 0;
     }
 
     .rpt-sign-box {
       border: 1px solid #94a3b8;
       border-radius: 3px;
-      padding: 4px 7px;
+      padding: 3.5px 6px;
       background: #ffffff;
-      height: 68px;
+      height: 62px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
 
     .rpt-sign-role {
-      font-size: 8px;
+      font-size: 7.7px;
       font-weight: 800;
       color: #0e3a5d;
       text-transform: uppercase;
@@ -729,12 +766,12 @@
       align-items: flex-end;
       justify-content: space-between;
       padding-bottom: 2px;
-      font-size: 7.5px;
+      font-size: 7.2px;
       color: #64748b;
     }
 
     .rpt-sign-name {
-      font-size: 8px;
+      font-size: 7.7px;
       color: #1e293b;
       border-top: 1px solid #cbd5e1;
       padding-top: 2px;
@@ -745,27 +782,27 @@
 
     .rpt-footer {
       border-top: 1px solid #cbd5e1;
-      margin-top: 4px;
+      margin-top: 3px;
       padding-top: 2px;
       display: flex;
       justify-content: space-between;
-      font-size: 7.5px;
+      font-size: 7.3px;
       color: #64748b;
       flex-shrink: 0;
     }
 
-    /* Auto-compact fallback only if many long multi-line remarks are typed */
+    /* Auto-compact fallback if multi-line remarks require extra vertical room */
     .rpt-a4.compact-mode .rpt-table td {
-      padding: 1.5px 3.2px;
-      font-size: 7.7px;
-      line-height: 1.12;
+      padding: 1.3px 3px;
+      font-size: 7.4px;
+      line-height: 1.1;
     }
     .rpt-a4.compact-mode .rpt-sec-row td {
-      padding: 2px 3.5px;
-      font-size: 8px;
+      padding: 1.8px 3px;
+      font-size: 7.7px;
     }
     .rpt-a4.compact-mode .rpt-sign-box {
-      height: 60px;
+      height: 56px;
     }
   </style>
 </head>
@@ -793,10 +830,10 @@
   <!-- ================= MAIN FORM ================= -->
   <main class="container">
 
-    <!-- Inspection Header Details -->
+    <!-- Inspection Header & Technical Metadata -->
     <section class="card">
       <div class="card-title">
-        <span>Inspection Details</span>
+        <span>Inspection &amp; Scaffold Details</span>
         <div class="toolbar">
           <button type="button" class="btn-sm green" onclick="markAll('YES')">All YES</button>
           <button type="button" class="btn-sm red" onclick="markAll('NO')">All NO</button>
@@ -805,23 +842,114 @@
           <button type="button" class="btn-sm" onclick="resetForm()">Reset</button>
         </div>
       </div>
-      <div class="grid-2">
+
+      <div class="grid-3">
+        <!-- Row 1: Date / Time / Shift / Tag -->
         <div class="field">
           <label for="inpDate">Inspection Date</label>
           <input type="date" id="inpDate" />
         </div>
         <div class="field">
-          <label for="inpTag">Ref / Scaffold Tag No.</label>
-          <input type="text" id="inpTag" placeholder="e.g. SCF-042" />
+          <label for="inpTime">Time (24-Hr, e.g. 20:30)</label>
+          <input type="time" id="inpTime" />
         </div>
         <div class="field">
-          <label for="inpArea">Area / Unit / Location</label>
-          <input type="text" id="inpArea" placeholder="e.g. Boiler Unit #01, Elev +12m" />
+          <label for="inpShift">Shift</label>
+          <select id="inpShift">
+            <option value="General">General</option>
+            <option value="Day">Day</option>
+            <option value="Night">Night</option>
+            <option value="Shift A">Shift A</option>
+            <option value="Shift B">Shift B</option>
+            <option value="Shift C">Shift C</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="inpTag">Scaffold Tag No.</label>
+          <input type="text" id="inpTag" placeholder="e.g. SCF_1" />
+        </div>
+        <div class="field">
+          <label for="inpInspType">Inspection Type</label>
+          <select id="inpInspType">
+            <option value="Initial / Handover">Initial / Handover</option>
+            <option value="Weekly / Periodic">Weekly / Periodic</option>
+            <option value="Post-Modification">Post-Modification</option>
+            <option value="Post-Weather / Incident">Post-Weather / Incident</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="inpNextDue">Next Due Date (+7 Days Auto)</label>
+          <input type="date" id="inpNextDue" />
+        </div>
+
+        <!-- Area / Dept / Work Location -->
+        <div class="field">
+          <label for="inpArea">Area</label>
+          <input type="text" id="inpArea" placeholder="e.g. Boiler" />
+        </div>
+        <div class="field">
+          <label for="inpDept">Department</label>
+          <input type="text" id="inpDept" placeholder="e.g. OTHER / Mech / Civil" />
+        </div>
+        <div class="field">
+          <label for="inpWorkLocation">Work Location</label>
+          <input type="text" id="inpWorkLocation" placeholder="e.g. Unit #01, Burner Floor" />
+        </div>
+
+        <!-- Scaffold Type / Duty / Contractor -->
+        <div class="field">
+          <label for="inpScaffoldType">Scaffold Type</label>
+          <select id="inpScaffoldType">
+            <option value="Cuplock System">Cuplock System</option>
+            <option value="Tube &amp; Coupler">Tube &amp; Coupler</option>
+            <option value="Ringlock / Modular">Ringlock / Modular</option>
+            <option value="Mobile Tower">Mobile Tower</option>
+            <option value="Birdcage Scaffold">Birdcage Scaffold</option>
+            <option value="Hanging / Suspended">Hanging / Suspended</option>
+            <option value="Cantilever Scaffold">Cantilever Scaffold</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="inpDutyClass">Duty / SWL Class</label>
+          <select id="inpDutyClass">
+            <option value="Light Duty (150 kg/m²)">Light Duty (150 kg/m²)</option>
+            <option value="Medium Duty (200 kg/m²)" selected>Medium Duty (200 kg/m²)</option>
+            <option value="Heavy Duty (250 kg/m²)">Heavy Duty (250 kg/m²)</option>
+            <option value="Special Duty (As per Design)">Special Duty (As per Design)</option>
+          </select>
         </div>
         <div class="field">
           <label for="inpContractor">Contractor Name</label>
           <input type="text" id="inpContractor" placeholder="Contractor company name" />
         </div>
+
+        <!-- Dimensions (L x W x H -> Auto Vol) / Elevation / PTW -->
+        <div class="field" style="grid-column: span 1;">
+          <label>Dimensions (L × W × H in m)</label>
+          <div class="dim-row">
+            <input type="number" id="inpLen" min="0" step="0.1" value="0" placeholder="L" oninput="updateVolumePreview()" />
+            <input type="number" id="inpWid" min="0" step="0.1" value="0" placeholder="W" oninput="updateVolumePreview()" />
+            <input type="number" id="inpHgt" min="0" step="0.1" value="0" placeholder="H" oninput="updateVolumePreview()" />
+            <span id="volPreview" class="vol-badge">0.00 m³</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="inpElevation">Elevation</label>
+          <input type="text" id="inpElevation" list="elevOptions" value="0 to 10 m" placeholder="e.g. 0 to 10 m" />
+          <datalist id="elevOptions">
+            <option value="0 to 10 m"></option>
+            <option value="10 to 20 m"></option>
+            <option value="20 to 30 m"></option>
+            <option value="30 m &amp; above"></option>
+          </datalist>
+        </div>
+        <div class="field">
+          <label for="inpPtw">PTW No.</label>
+          <input type="text" id="inpPtw" placeholder="e.g. PTW-2026-104" />
+        </div>
+
+        <!-- Status & General Remarks -->
         <div class="field">
           <label for="inpStatus">Overall Tag Status</label>
           <select id="inpStatus">
@@ -830,7 +958,7 @@
             <option value="YELLOW — RESTRICTED USE">YELLOW — RESTRICTED USE</option>
           </select>
         </div>
-        <div class="field">
+        <div class="field" style="grid-column: span 2;">
           <label for="inpGeneralRemarks">General Remarks / Action Notes</label>
           <input type="text" id="inpGeneralRemarks" placeholder="Optional overall observation" />
         </div>
@@ -862,25 +990,29 @@
       </div>
     </section>
 
-    <!-- Signatory Names (Manual Pen Signature Boxes Rendered in Report) -->
+    <!-- Personnel & Signatory Details (Displayed in Report Header + Bottom Manual Sign Boxes) -->
     <section class="card">
       <div class="card-title">
-        <span>Sign-Off Details (Manual Signature Boxes on Report)</span>
-        <span style="font-size:11px; color:var(--muted); font-weight:600;">Bottom of A4 Sheet</span>
+        <span>Inspector, Supervisor &amp; Client Engineer (Manual Sign Boxes on Report)</span>
+        <span style="font-size:11px; color:var(--muted); font-weight:600;">Header + Bottom Sign-Off</span>
       </div>
-      <p class="manual-sign-note">Enter names below or leave blank to write by hand. Blank boxes for manual pen signatures are placed at the bottom of the 1-page A4 report.</p>
+      <p class="manual-sign-note">Names entered here auto-populate both the top details table and the manual pen-signature boxes at the bottom of the 1-page A4 report.</p>
       <div class="grid-3">
         <div class="field">
-          <label for="nameInspector">Inspected By (Certified Inspector)</label>
-          <input type="text" id="nameInspector" placeholder="Optional: Inspector Name" />
+          <label for="nameInspector">Inspector Name</label>
+          <input type="text" id="nameInspector" placeholder="Certified Inspector Name" />
+        </div>
+        <div class="field">
+          <label for="inpInspectorCert">Inspector Cert / ID No.</label>
+          <input type="text" id="inpInspectorCert" placeholder="e.g. CISRS-1234 / EMP-09" />
         </div>
         <div class="field">
           <label for="nameSupervisor">Contractor Supervisor</label>
-          <input type="text" id="nameSupervisor" placeholder="Optional: Supervisor Name" />
+          <input type="text" id="nameSupervisor" placeholder="Supervisor Name" />
         </div>
         <div class="field">
-          <label for="nameEngineer">Engineer / HOD</label>
-          <input type="text" id="nameEngineer" placeholder="Optional: Engineer / HOD Name" />
+          <label for="nameEngineer">Client Engineer / HOD</label>
+          <input type="text" id="nameEngineer" placeholder="Client Eng. / HOD Name" />
         </div>
       </div>
     </section>
@@ -1069,11 +1201,47 @@
 
     /* ================= INIT ================= */
     document.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('inpDate').value = new Date().toISOString().slice(0, 10);
+      initDateTimeDefaults();
       applyLogoUI();
       buildChecklistUI();
       bindFileInputs();
+      updateVolumePreview();
+
+      document.getElementById('inpDate').addEventListener('change', syncNextDueDate);
     });
+
+    function initDateTimeDefaults() {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      const hh = String(now.getHours()).padStart(2, '0');
+      const min = String(now.getMinutes()).padStart(2, '0');
+
+      document.getElementById('inpDate').value = `${yyyy}-${mm}-${dd}`;
+      document.getElementById('inpTime').value = `${hh}:${min}`;
+      syncNextDueDate();
+    }
+
+    function syncNextDueDate() {
+      const dateStr = document.getElementById('inpDate').value;
+      if (!dateStr) return;
+      const d = new Date(dateStr + 'T00:00:00');
+      if (isNaN(d.getTime())) return;
+      d.setDate(d.getDate() + 7);
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      document.getElementById('inpNextDue').value = `${yyyy}-${mm}-${dd}`;
+    }
+
+    function updateVolumePreview() {
+      const l = parseFloat(document.getElementById('inpLen').value) || 0;
+      const w = parseFloat(document.getElementById('inpWid').value) || 0;
+      const h = parseFloat(document.getElementById('inpHgt').value) || 0;
+      const vol = (l * w * h).toFixed(2);
+      document.getElementById('volPreview').textContent = `${vol} m³`;
+    }
 
     function buildChecklistUI() {
       const container = document.getElementById('checklistContainer');
@@ -1174,12 +1342,27 @@
     }
 
     function resetForm() {
-      if (!confirm('Reset all checklist items, remarks, and site photo?')) return;
+      if (!confirm('Reset all details, checklist items, remarks, and site photo?')) return;
+      initDateTimeDefaults();
+      document.getElementById('inpShift').value = 'General';
       document.getElementById('inpTag').value = '';
+      document.getElementById('inpInspType').value = 'Initial / Handover';
       document.getElementById('inpArea').value = '';
+      document.getElementById('inpDept').value = '';
+      document.getElementById('inpWorkLocation').value = '';
+      document.getElementById('inpScaffoldType').value = 'Cuplock System';
+      document.getElementById('inpDutyClass').value = 'Medium Duty (200 kg/m²)';
       document.getElementById('inpContractor').value = '';
+      document.getElementById('inpLen').value = '0';
+      document.getElementById('inpWid').value = '0';
+      document.getElementById('inpHgt').value = '0';
+      updateVolumePreview();
+      document.getElementById('inpElevation').value = '0 to 10 m';
+      document.getElementById('inpPtw').value = '';
+      document.getElementById('inpStatus').value = 'GREEN — SAFE FOR USE';
       document.getElementById('inpGeneralRemarks').value = '';
       document.getElementById('nameInspector').value = '';
+      document.getElementById('inpInspectorCert').value = '';
       document.getElementById('nameSupervisor').value = '';
       document.getElementById('nameEngineer').value = '';
       markAll('YES');
@@ -1278,7 +1461,7 @@
           <colgroup>
             <col style="width: 19px;" />
             <col style="width: 66%;" />
-            <col style="width: 35px;" />
+            <col style="width: 34px;" />
             <col style="width: auto;" />
           </colgroup>
           <thead>
@@ -1298,11 +1481,42 @@
       const pageEl = document.getElementById('rptSingleA4');
       pageEl.classList.remove('compact-mode');
 
-      const dateVal = document.getElementById('inpDate').value || new Date().toISOString().slice(0, 10);
-      const tagVal  = document.getElementById('inpTag').value.trim() || 'N/A';
-      const areaVal = document.getElementById('inpArea').value.trim() || '-';
-      const contractorVal = document.getElementById('inpContractor').value.trim() || '-';
-      const overallStatus = document.getElementById('inpStatus').value;
+      // Metadata fields
+      const dateVal   = document.getElementById('inpDate').value || '-';
+      const timeVal   = document.getElementById('inpTime').value || '--:--';
+      const shiftVal  = document.getElementById('inpShift').value || 'General';
+      const tagVal    = document.getElementById('inpTag').value.trim() || '-';
+      const inspType  = document.getElementById('inpInspType').value || '-';
+      const nextDue   = document.getElementById('inpNextDue').value || '-';
+
+      const areaRaw   = document.getElementById('inpArea').value.trim() || '-';
+      const deptRaw   = document.getElementById('inpDept').value.trim() || '-';
+      const areaDept  = `${areaRaw} / ${deptRaw}`;
+      const workLoc   = document.getElementById('inpWorkLocation').value.trim() || '-';
+
+      const scafType  = document.getElementById('inpScaffoldType').value || '-';
+      const dutyClass = document.getElementById('inpDutyClass').value || '-';
+      const contractorVal = document.getElementById('inpContractor').value.trim();
+
+      const lenVal    = parseFloat(document.getElementById('inpLen').value) || 0;
+      const widVal    = parseFloat(document.getElementById('inpWid').value) || 0;
+      const hgtVal    = parseFloat(document.getElementById('inpHgt').value) || 0;
+      const volVal    = (lenVal * widVal * hgtVal).toFixed(2);
+      const dimText   = `L:${lenVal}m x W:${widVal}m x H:${hgtVal}m (Vol: ${volVal} m³)`;
+
+      const elevVal   = document.getElementById('inpElevation').value.trim() || '-';
+      const ptwVal    = document.getElementById('inpPtw').value.trim() || '-';
+      const elevPtw   = `${elevVal} | PTW: ${ptwVal}`;
+
+      const inspNameRaw = document.getElementById('nameInspector').value.trim();
+      const inspCertRaw = document.getElementById('inpInspectorCert').value.trim();
+      const supNameRaw  = document.getElementById('nameSupervisor').value.trim();
+      const engNameRaw  = document.getElementById('nameEngineer').value.trim();
+
+      const inspectorHeaderText = `${inspNameRaw || '-'} (Cert/ID: ${inspCertRaw || '-'})`;
+      const supEngHeaderText    = `${supNameRaw || '-'} / ${engNameRaw || '-'}`;
+
+      const overallStatus  = document.getElementById('inpStatus').value;
       const generalRemarks = document.getElementById('inpGeneralRemarks').value.trim() || 'None';
 
       const statusKey = overallStatus.startsWith('GREEN')
@@ -1313,6 +1527,10 @@
 
       const logoHtml = logoDataUrl
         ? `<div class="rpt-logo-wrap"><img src="${logoDataUrl}" alt="Logo" /></div>`
+        : '';
+
+      const contractorBannerHtml = contractorVal
+        ? `<div class="rpt-contractor-chip">Contractor: <strong>${escapeHtml(contractorVal)}</strong></div>`
         : '';
 
       let yesCnt = 0, noCnt = 0, naCnt = 0;
@@ -1329,9 +1547,9 @@
         ? `<img id="rptSitePhotoImg" src="${uploadedPhoto}" alt="Site Photo" />`
         : `<div class="rpt-photo-empty">No Site Photo Attached</div>`;
 
-      const name1 = document.getElementById('nameInspector').value.trim() || '_____________________';
-      const name2 = document.getElementById('nameSupervisor').value.trim() || '_____________________';
-      const name3 = document.getElementById('nameEngineer').value.trim() || '_____________________';
+      const name1 = inspNameRaw || '_____________________';
+      const name2 = supNameRaw  || '_____________________';
+      const name3 = engNameRaw  || '_____________________';
 
       pageEl.innerHTML = `
         <div class="rpt-banner">
@@ -1339,15 +1557,52 @@
             ${logoHtml}
             <div class="rpt-title">SCAFFOLDING INSPECTION CHECKLIST</div>
           </div>
-          <div class="rpt-status-pill st-${statusKey}">${escapeHtml(overallStatus)}</div>
+          <div class="rpt-banner-right">
+            ${contractorBannerHtml}
+            <div class="rpt-status-pill st-${statusKey}">${escapeHtml(overallStatus)}</div>
+          </div>
         </div>
 
-        <div class="rpt-meta-bar">
-          <div class="rpt-meta-cell"><span>Ref/Tag:</span> <strong>${escapeHtml(tagVal)}</strong></div>
-          <div class="rpt-meta-cell"><span>Area/Unit:</span> <strong>${escapeHtml(areaVal)}</strong></div>
-          <div class="rpt-meta-cell"><span>Contractor:</span> <strong>${escapeHtml(contractorVal)}</strong></div>
-          <div class="rpt-meta-cell"><span>Date:</span> <strong>${escapeHtml(dateVal)}</strong></div>
-        </div>
+        <table class="rpt-meta-table">
+          <tbody>
+            <tr>
+              <td class="rpt-meta-lbl">Date / Time</td>
+              <td class="rpt-meta-val">${escapeHtml(dateVal)} (${escapeHtml(timeVal)} hrs) | Shift: ${escapeHtml(shiftVal)}</td>
+              <td class="rpt-meta-lbl">Scaffold Tag No.</td>
+              <td class="rpt-meta-val">${escapeHtml(tagVal)}</td>
+            </tr>
+            <tr>
+              <td class="rpt-meta-lbl">Inspection Type</td>
+              <td class="rpt-meta-val">${escapeHtml(inspType)}</td>
+              <td class="rpt-meta-lbl">Next Due Date</td>
+              <td class="rpt-meta-val">${escapeHtml(nextDue)}</td>
+            </tr>
+            <tr>
+              <td class="rpt-meta-lbl">Area / Dept</td>
+              <td class="rpt-meta-val">${escapeHtml(areaDept)}</td>
+              <td class="rpt-meta-lbl">Work Location</td>
+              <td class="rpt-meta-val">${escapeHtml(workLoc)}</td>
+            </tr>
+            <tr>
+              <td class="rpt-meta-lbl">Scaffold Type</td>
+              <td class="rpt-meta-val">${escapeHtml(scafType)}</td>
+              <td class="rpt-meta-lbl">Duty / SWL Class</td>
+              <td class="rpt-meta-val">${escapeHtml(dutyClass)}</td>
+            </tr>
+            <tr>
+              <td class="rpt-meta-lbl">Dimensions</td>
+              <td class="rpt-meta-val">${escapeHtml(dimText)}</td>
+              <td class="rpt-meta-lbl">Elevation / PTW</td>
+              <td class="rpt-meta-val">${escapeHtml(elevPtw)}</td>
+            </tr>
+            <tr>
+              <td class="rpt-meta-lbl">Inspector</td>
+              <td class="rpt-meta-val">${escapeHtml(inspectorHeaderText)}</td>
+              <td class="rpt-meta-lbl">Sup. / Client Eng.</td>
+              <td class="rpt-meta-val">${escapeHtml(supEngHeaderText)}</td>
+            </tr>
+          </tbody>
+        </table>
 
         <div id="rptBodyWrap" class="rpt-body-wrap">
           <div id="rptColumns" class="rpt-columns">
@@ -1390,14 +1645,14 @@
             <div class="rpt-sign-name">Name: ${escapeHtml(name2)}</div>
           </div>
           <div class="rpt-sign-box">
-            <div class="rpt-sign-role">Engineer / HOD</div>
+            <div class="rpt-sign-role">Client Engineer / HOD</div>
             <div class="rpt-manual-sign-space"><span>Sign:</span><span>Date/Time: __________</span></div>
             <div class="rpt-sign-name">Name: ${escapeHtml(name3)}</div>
           </div>
         </div>
 
         <div class="rpt-footer">
-          <span>Scaffolding Inspection Checklist (12 Sections / 81 Points) &nbsp;|&nbsp; Ref/Tag: ${escapeHtml(tagVal)}</span>
+          <span>Scaffolding Inspection Checklist (12 Sections / 81 Points) &nbsp;|&nbsp; Tag: ${escapeHtml(tagVal)} &nbsp;|&nbsp; Next Due: ${escapeHtml(nextDue)}</span>
           <span>Page 1 of 1 (A4 Portrait)</span>
         </div>
       `;
@@ -1406,25 +1661,25 @@
     }
 
     function autoFitToSingleA4(pageEl) {
-      const bodyWrap  = document.getElementById('rptBodyWrap');
-      const colsEl    = document.getElementById('rptColumns');
-      const leftCol   = document.getElementById('rptLeftCol');
-      const rightCol  = document.getElementById('rptRightCol');
-      const photoCard = document.getElementById('rptPhotoCard');
+      const bodyWrap   = document.getElementById('rptBodyWrap');
+      const colsEl     = document.getElementById('rptColumns');
+      const leftCol    = document.getElementById('rptLeftCol');
+      const rightCol   = document.getElementById('rptRightCol');
+      const photoCard  = document.getElementById('rptPhotoCard');
       const photoFrame = document.getElementById('rptPhotoFrame');
       if (!bodyWrap || !colsEl || !leftCol || !rightCol) return;
 
       colsEl.style.transform = '';
 
-      // 1. Check if the 48-row Left Column exceeds the available body height
+      // 1. Switch to compact table spacing only if the 48-row Left Column exceeds available height
       const leftTable = leftCol.querySelector('.rpt-table');
       if (leftTable && leftTable.scrollHeight > bodyWrap.clientHeight - 4) {
         pageEl.classList.add('compact-mode');
       }
 
       // 2. If heavy multi-line remarks still push Left Column past available height, gently scale left column
-      const availH = bodyWrap.clientHeight - 6;
-      const leftH = leftTable ? leftTable.scrollHeight : availH;
+      const availH = bodyWrap.clientHeight - 4;
+      const leftH  = leftTable ? leftTable.scrollHeight : availH;
       if (leftH > availH && availH > 120) {
         const scale = Math.max(0.78, availH / leftH);
         leftCol.style.transformOrigin = 'top left';
@@ -1433,20 +1688,18 @@
         leftCol.style.transform = '';
       }
 
-      // 3. Size the Right-Column Photo Frame explicitly so it aligns flush with the bottom of the Left Column
-      //    and keeps exact native photo aspect ratio in html2canvas
+      // 3. Size Right-Column Photo Card flush with the bottom of the Left Column
       const rightTable  = rightCol.querySelector('.rpt-table');
       const summaryCard = document.getElementById('rptSummaryCard');
       if (rightTable && summaryCard && photoCard && photoFrame) {
-        const targetColH = Math.min(availH, Math.max(leftH, availH - 4));
-        const usedRightH = rightTable.offsetHeight + summaryCard.offsetHeight + 12; // margins
-        const photoCardH = Math.max(115, targetColH - usedRightH);
+        const targetColH = Math.min(availH, Math.max(leftH, availH - 2));
+        const usedRightH = rightTable.offsetHeight + summaryCard.offsetHeight + 10;
+        const photoCardH = Math.max(95, targetColH - usedRightH);
         photoCard.style.flex = 'none';
         photoCard.style.height = photoCardH + 'px';
 
-        // Give the inner frame a concrete pixel height so max-height:100% resolves cleanly
         const titleEl = photoCard.querySelector('.rpt-photo-title');
-        const innerH = Math.max(85, photoCardH - (titleEl ? titleEl.offsetHeight : 16) - 16);
+        const innerH  = Math.max(68, photoCardH - (titleEl ? titleEl.offsetHeight : 14) - 14);
         photoFrame.style.height = innerH + 'px';
       }
     }
@@ -1503,7 +1756,6 @@
       btn.innerText = 'Generating Full-Res JPEG...';
 
       try {
-        // 794×3.5 x 1123×3.5 = 2779 × 3930 px (~335 DPI sharp text & crisp photo)
         const canvas = await captureSingleA4Canvas(3.5);
 
         await new Promise((resolve, reject) => {
